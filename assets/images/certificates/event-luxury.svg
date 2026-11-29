@@ -33,4 +33,34 @@
 <g transform="translate(180 920)"><path d="M0 20Q60-35 125-100M20 20Q-5-40-45-72M55 8Q105-10 165-35" fill="none" stroke="#718d5c" stroke-width="7"/><use href="#rose" transform="translate(125 -100) scale(1.15)"/><use href="#rose" transform="translate(-45 -72) scale(.85)"/><use href="#rose" transform="translate(165 -35) scale(.8)"/><g fill="#78955f"><ellipse cx="48" cy="-30" rx="12" ry="31" transform="rotate(35 48 -30)"/><ellipse cx="80" cy="-55" rx="11" ry="28" transform="rotate(-35 80 -55)"/></g></g>
 <path d="M0 905Q350 995 670 934T1400 905L1400 990H0Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="10"/>
 <path d="M0 925Q350 1010 670 955T1400 925" fill="none" stroke="#f6d88c" stroke-width="5"/>
+
+<!-- Engraved gold scrollwork and softly textured luxury stationery finish -->
+<defs>
+ <filter id="eventPaperGrain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="17"/><feColorMatrix values="0 0 0 0 .72 0 0 0 0 .63 0 0 0 0 .48 0 0 0 .05 0"/></filter>
+ <linearGradient id="eventGoldFoil" x2="0" y2="1"><stop stop-color="#fff4c8"/><stop offset=".2" stop-color="#d09a42"/><stop offset=".42" stop-color="#fff1bb"/><stop offset=".72" stop-color="#a96c27"/><stop offset="1" stop-color="#f6d88c"/></linearGradient>
+ <g id="eventEngraving" fill="none" stroke="url(#eventGoldFoil)" stroke-linecap="round">
+  <path stroke-width="4" d="M4 180C4 82 80 4 180 4M15 145C62 142 86 105 82 65C119 92 155 67 165 25M28 167C77 160 106 130 112 97C137 120 166 111 185 80"/>
+  <path stroke-width="2" d="M16 112C45 110 58 83 52 54M68 20C71 52 100 64 128 53M18 157C46 148 53 125 46 105M101 12C111 38 139 42 160 31"/>
+  <g fill="#d6aa59" stroke="none"><circle cx="4" cy="180" r="4"/><circle cx="180" cy="4" r="4"/><circle cx="82" cy="65" r="3"/></g>
+ </g>
+</defs>
+<rect width="1400" height="990" filter="url(#eventPaperGrain)" opacity=".3"/>
+<g opacity=".96">
+ <use href="#eventEngraving" x="34" y="34"/>
+ <use href="#eventEngraving" transform="translate(1366 34) scale(-1 1)"/>
+ <use href="#eventEngraving" transform="translate(34 956) scale(1 -1)"/>
+ <use href="#eventEngraving" transform="translate(1366 956) scale(-1 -1)"/>
+</g>
+<!-- Fine champagne-glass reflections -->
+<g transform="translate(95 700)" fill="none" stroke="#fff9e9" stroke-width="3" opacity=".9">
+ <path d="M2-104Q-9-67 3-27M72-119Q62-76 75-38"/>
+ <path d="M-9-70q13 9 27 0M60-83q15 9 30 0"/>
+</g>
+<!-- Petal and leaf detailing in the bouquet -->
+<g transform="translate(1190 130)" opacity=".75">
+ <g fill="#fffaf0" stroke="#c6a16a" stroke-width="1"><ellipse cx="60" cy="-32" rx="7" ry="19"/><ellipse cx="60" cy="-32" rx="7" ry="19" transform="rotate(45 60 -32)"/><ellipse cx="60" cy="-32" rx="7" ry="19" transform="rotate(90 60 -32)"/><ellipse cx="60" cy="-32" rx="7" ry="19" transform="rotate(135 60 -32)"/></g>
+ <circle cx="60" cy="-32" r="6" fill="#d4ae69"/>
+ <g fill="#7e9a65"><ellipse cx="16" cy="78" rx="7" ry="22" transform="rotate(35 16 78)"/><ellipse cx="92" cy="52" rx="7" ry="20" transform="rotate(50 92 52)"/></g>
+</g>
+<g fill="none" stroke="url(#eventGoldFoil)" opacity=".65"><path stroke-width="2" d="M230 54q40 28 80 0t80 0t80 0M940 54q40 28 80 0t80 0t80 0"/></g>
 </svg>

@@ -35,4 +35,42 @@
 <g transform="translate(900 80)" opacity=".35"><use href="#flower" transform="scale(.6)"/></g>
 <path d="M0 920Q350 1010 650 940T1400 920" fill="none" stroke="url(#gold)" stroke-width="16"/>
 <path d="M0 939Q350 1020 650 958T1400 939" fill="none" stroke="#fff0c4" stroke-width="4"/>
+
+<!-- Fine engraved filigree and soft printed-paper finish, inspired by the supplied certificate reference -->
+<defs>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .72 0 0 0 0 .62 0 0 0 0 .45 0 0 0 .055 0"/></filter>
+ <radialGradient id="cakeCream"><stop stop-color="#fffdf3"/><stop offset=".7" stop-color="#f8d7c6"/><stop offset="1" stop-color="#d98f83"/></radialGradient>
+ <linearGradient id="goldFoil" x2="0" y2="1"><stop stop-color="#fff4c8"/><stop offset=".22" stop-color="#d49b3f"/><stop offset=".42" stop-color="#fff0b0"/><stop offset=".68" stop-color="#b77b2a"/><stop offset="1" stop-color="#f5d98c"/></linearGradient>
+ <g id="engravedCorner" fill="none" stroke="url(#goldFoil)" stroke-linecap="round">
+  <path stroke-width="4" d="M4 178C5 82 78 5 178 4M14 142C62 140 86 104 82 65C119 92 155 66 164 25M27 166C77 158 105 130 111 97C135 119 165 111 184 80"/>
+  <path stroke-width="2.3" d="M16 111C46 109 57 83 52 54M67 20C70 53 99 64 128 53M18 157C46 148 53 125 46 105M100 12C111 38 139 42 160 31M47 176C77 171 90 154 94 134"/>
+  <path stroke-width="1.5" d="M28 92q24-9 22-34m30-30q3 27 30 31m-78 93q25-6 28-29m47-98q-5 24 20 34"/>
+  <g fill="#d6aa59" stroke="none"><circle cx="7" cy="177" r="4"/><circle cx="178" cy="4" r="4"/><circle cx="82" cy="65" r="3"/><circle cx="111" cy="97" r="3"/></g>
+ </g>
+</defs>
+<rect width="1400" height="990" filter="url(#paperGrain)" opacity=".34"/>
+<g opacity=".95">
+ <use href="#engravedCorner" x="35" y="35"/>
+ <use href="#engravedCorner" transform="translate(1365 35) scale(-1 1)"/>
+ <use href="#engravedCorner" transform="translate(35 955) scale(1 -1)"/>
+ <use href="#engravedCorner" transform="translate(1365 955) scale(-1 -1)"/>
+</g>
+<g fill="none" stroke="url(#goldFoil)" opacity=".72">
+ <path stroke-width="2" d="M205 50q38 30 75 0t75 0t75 0M895 50q38 30 75 0t75 0t75 0M205 940q38-30 75 0t75 0t75 0M895 940q38-30 75 0t75 0t75 0"/>
+ <path stroke-width="1.5" d="M220 58q28 20 56 0t56 0t56 0M1010 58q28 20 56 0t56 0t56 0"/>
+</g>
+<!-- Delicate botanical petals around the lower cake and corner florals -->
+<g transform="translate(1180 866)" opacity=".82">
+ <path d="M0 75C-10 15 18-38 72-76M8 62C60 30 89 4 106-42M-2 68C-54 32-78-5-82-47" fill="none" stroke="#718a5b" stroke-width="5"/>
+ <g fill="#78965f"><ellipse cx="22" cy="18" rx="8" ry="25" transform="rotate(42 22 18)"/><ellipse cx="55" cy="-14" rx="8" ry="25" transform="rotate(48 55 -14)"/><ellipse cx="-38" cy="12" rx="8" ry="24" transform="rotate(-48 -38 12)"/></g>
+ <g fill="#f8dce0" stroke="#c8878e" stroke-width="1.4"><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(0 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(60 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(120 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(180 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(240 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(300 72 -76)"/></g><circle cx="72" cy="-76" r="8" fill="#d6a64c"/>
+</g>
+<!-- Fine candle glow and fruit highlights for a more finished patisserie illustration -->
+<g transform="translate(60 650)">
+ <ellipse cx="165" cy="215" rx="126" ry="12" fill="#9d684b" opacity=".14" filter="url(#softShadow)"/>
+ <g fill="#fff1d2" opacity=".9"><ellipse cx="92" cy="61" rx="10" ry="4"/><ellipse cx="165" cy="52" rx="10" ry="4"/><ellipse cx="238" cy="61" rx="10" ry="4"/></g>
+ <g fill="#d95d69" stroke="#a83c51" stroke-width="1.5"><path d="M76 118q-18-20 1-32q14 5 12 22q10-21 25-8q8 17-17 27q-11 7-21-9z"/><path d="M210 118q-18-20 1-32q14 5 12 22q10-21 25-8q8 17-17 27q-11 7-21-9z"/></g>
+ <g fill="#fff4db"><circle cx="90" cy="107" r="3"/><circle cx="228" cy="107" r="3"/></g>
+</g>
 </svg>
