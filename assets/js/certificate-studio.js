@@ -1,6 +1,6 @@
 (() => {
   window.renderCertificateStudio = function() {
-    return \`
+    return `
       <section class="nc-studio">
         <header class="nc-studio-head"><div><p class="nc-kicker">NABABI RISTORANTE · DESIGN STUDIO</p><h2>Certificate Studio</h2><p class="nc-intro">Scegli il modello e controlla il design ufficiale prima di aggiungere nomi, fotografie e dettagli.</p></div><span class="nc-step">FASE 01 · DESIGN</span></header>
         <div class="nc-workspace">
@@ -28,7 +28,7 @@
             <p class="nc-preview-footnote">La proporzione e i margini sono impostati per la stampa A4 in formato orizzontale.</p>
           </div>
         </div>
-      </section>\`;
+      </section>`;
   };
   document.addEventListener('click', event => {
     const choice = event.target.closest('[data-nc-template]');
