@@ -62,7 +62,7 @@ async function page(context){db=context.db;user=context.user;const [a,b]=await P
 .nc-paper:before,.nc-paper:after{display:none}
 .nc-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
 .nc-corner,.nc-deco{display:none!important}
-.nc-paper img.logo{width:auto;max-width:250px;max-height:76px;height:auto;min-height:40px;object-fit:contain;position:relative;z-index:2;margin:0 auto 0}
+.nc-paper img.logo{width:250px;max-width:250px;height:76px;max-height:76px;min-height:40px;object-fit:contain;position:relative;z-index:2;margin:0 auto 0}
 .nc-brand-title{font:italic 38px Georgia,serif;color:#68182c;letter-spacing:-1.1px;margin:0}
 .nc-brand-tag{font:italic 13px Georgia,serif;color:#4e382d;margin:-2px auto 0}
 .nc-topline{font:italic 10px Georgia,serif;letter-spacing:4px;color:#98743a;margin:0 auto 2px}
