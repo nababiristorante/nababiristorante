@@ -1,0 +1,35 @@
+/* Nababi certificate — modern editorial luxury layout */
+#ncPreview{background:#111713!important;border:1px solid rgba(198,160,91,.28)!important;border-radius:20px!important;padding:clamp(14px,2vw,28px)!important;box-shadow:0 18px 55px #0005!important}
+#ncPreview>h2{color:#e8d8b7!important;font:600 12px/1.4 Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;margin:0 0 16px!important}
+#ncPreview .nc-paper{background:#f4efe4!important;color:#25251f!important;aspect-ratio:1.414/1!important;min-height:0!important;height:auto!important;padding:5.2% 8.5% 4%!important;border:0!important;outline:0!important;border-radius:2px!important;box-shadow:0 14px 35px #0007!important;isolation:isolate!important;overflow:hidden!important}
+#ncPreview .nc-paper:before{display:block!important;content:""!important;position:absolute!important;inset:2.1%!important;border:1px solid #aa874b!important;z-index:1!important;pointer-events:none!important}
+#ncPreview .nc-paper:after{display:block!important;content:""!important;position:absolute!important;inset:2.7%!important;border:1px solid #c9b17d!important;z-index:1!important;pointer-events:none!important}
+#ncPreview .nc-artwork{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:0!important;opacity:.72!important}
+#ncPreview .nc-paper>*:not(.nc-artwork){position:relative!important;z-index:2!important}
+#ncPreview .nc-paper img.logo{max-width:230px!important;max-height:58px!important;margin:0 auto 5px!important;filter:grayscale(1) contrast(1.15)!important}
+#ncPreview .nc-brand-title{font:600 clamp(20px,2.4vw,31px)/1.08 Georgia,serif!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:#202720!important;margin:0 auto 2px!important}
+#ncPreview .nc-brand-tag{font:9px/1.4 Arial,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:#756447!important;margin:2px auto 5px!important}
+#ncPreview .nc-topline{font:9px/1.4 Arial,sans-serif!important;letter-spacing:.3em!important;color:#8b7041!important;margin:3px auto 5px!important}
+#ncPreview .nc-paper h2{font:500 clamp(22px,3vw,39px)/1.08 Georgia,serif!important;font-style:normal!important;letter-spacing:.035em!important;text-transform:uppercase!important;color:#222920!important;margin:3px auto 2px!important}
+#ncPreview .nc-subtitle{font:italic clamp(14px,1.8vw,22px)/1.2 Georgia,serif!important;color:#8a6c38!important;margin:0 auto 5px!important}
+#ncPreview .nc-name{font:500 clamp(23px,3vw,38px)/1.15 Georgia,serif!important;font-style:normal!important;letter-spacing:.015em!important;color:#252b24!important;border:0!important;border-bottom:1px solid #b99a61!important;padding:0 16px 7px!important;margin:4px auto 5px!important}
+#ncPreview .nc-copy{font:clamp(11px,1.15vw,15px)/1.5 Georgia,serif!important;color:#4d4a40!important;max-width:76%!important;margin:5px auto!important}
+#ncPreview .nc-signoff{font:italic clamp(14px,1.65vw,20px)/1.25 Georgia,serif!important;color:#7a6035!important;margin:4px auto 5px!important}
+#ncPreview #ncBirthdayPhotoPreview{width:clamp(72px,9vw,112px)!important;height:clamp(72px,9vw,112px)!important;object-fit:contain!important;border:3px solid #b9985a!important;outline:1px solid #e4d4ad!important;outline-offset:3px!important;border-radius:50%!important;background:#fff!important;padding:2px!important}
+#ncPreview .nc-people{gap:clamp(22px,5vw,58px)!important;margin:5px auto 7px!important}
+#ncPreview .nc-person{font:italic clamp(13px,1.6vw,19px)/1.2 Georgia,serif!important;color:#34382f!important}
+#ncPreview .nc-person img,#ncPreview .nc-person .photo-placeholder{width:clamp(78px,9vw,118px)!important;height:clamp(88px,10vw,124px)!important;border:2px solid #b9985a!important;outline:1px solid #e4d4ad!important;outline-offset:2px!important;border-radius:2px!important;object-fit:contain!important;background:#fff!important}
+#ncPreview .nc-footer{border-top:1px solid #b99a61!important;color:#70644e!important;font:8px/1.55 Arial,sans-serif!important;letter-spacing:.08em!important;padding-top:7px!important;gap:12px!important}
+#ncPreview .nc-footer b{font:600 10px/1.5 Arial,sans-serif!important;letter-spacing:.08em!important;color:#2c3028!important}
+#ncPreview .nc-footer img#ncSignaturePreview{max-width:130px!important;max-height:42px!important;filter:grayscale(1) contrast(1.2)!important}
+#ncPreview .nc-qr{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;border:1px solid #b99a61!important;background:#fff!important;padding:3px!important}
+#ncPreview .nc-qr img,#ncPreview .nc-qr canvas{width:60px!important;height:60px!important}
+#ncPreview+#ncPrint{margin-top:14px!important}
+.nc-grid{gap:18px!important}
+.nc-card{background:linear-gradient(145deg,#17231d,#101813)!important;border:1px solid rgba(198,160,91,.32)!important;border-radius:16px!important;box-shadow:0 12px 30px #0002!important;padding:22px!important}
+.nc-card h3{font:600 15px/1.4 Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#e5cc91!important}
+.nc-card label{font:12px/1.5 Arial,sans-serif!important;color:#e8dfcd!important;gap:7px!important}
+.nc-card input,.nc-card textarea,.nc-card select{background:#0b1410!important;border:1px solid #8e7547!important;border-radius:8px!important;color:#f8f1e5!important;padding:12px!important}
+.nc-card input:focus,.nc-card textarea:focus,.nc-card select:focus{outline:2px solid #c9a765!important;outline-offset:1px!important}
+@media(max-width:800px){#ncPreview .nc-paper{aspect-ratio:auto!important;min-height:650px!important;padding:28px 7% 22px!important}#ncPreview .nc-paper h2{font-size:29px!important}#ncPreview .nc-brand-title{font-size:30px!important}#ncPreview .nc-copy{max-width:90%!important;font-size:13px!important}#ncPreview .nc-footer{grid-template-columns:1fr 1fr!important}#ncPreview .nc-footer .qrcol{grid-column:1/-1!important}}
+@media print{@page{size:A4 landscape;margin:0}#ncPreview .nc-paper{height:210mm!important;width:297mm!important;min-height:210mm!important;aspect-ratio:auto!important;padding:8mm 24mm 7mm!important}#ncPreview .nc-artwork{opacity:.72!important}}
