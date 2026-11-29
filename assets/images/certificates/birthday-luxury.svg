@@ -1,76 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" role="img" aria-label="Elegant ivory and antique gold birthday certificate frame">
 <defs>
- <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#fff3e4"/><stop offset="1" stop-color="#f8e6d0"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".25" stop-color="#d69a32"/><stop offset=".55" stop-color="#fff0b5"/><stop offset=".8" stop-color="#a96b1c"/><stop offset="1" stop-color="#f7d77e"/></linearGradient>
- <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ffe4e9"/><stop offset=".5" stop-color="#ec8ca6"/><stop offset="1" stop-color="#b84f70"/></linearGradient>
- <linearGradient id="burgundy" x2="0" y2="1"><stop stop-color="#8f1833"/><stop offset="1" stop-color="#4f1026"/></linearGradient>
- <radialGradient id="shine"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <g id="corner" fill="none" stroke="url(#gold)" stroke-width="5"><path d="M8 145C8 55 55 8 145 8M18 105C52 105 65 75 64 48C94 65 118 48 128 18M26 133C62 128 76 101 77 80C101 99 126 86 143 59M42 143C73 139 91 120 96 101"/><path d="M15 72C36 70 46 55 46 35M73 16C74 38 90 45 110 42M16 119C36 115 43 99 41 82"/></g>
- <g id="flower" transform="translate(0 0)"><g fill="#f3a5b5" stroke="#d47c91" stroke-width="2"><ellipse cy="-23" rx="13" ry="23"/><ellipse cy="-23" rx="13" ry="23" transform="rotate(60)"/><ellipse cy="-23" rx="13" ry="23" transform="rotate(120)"/><ellipse cy="-23" rx="13" ry="23" transform="rotate(180)"/><ellipse cy="-23" rx="13" ry="23" transform="rotate(240)"/><ellipse cy="-23" rx="13" ry="23" transform="rotate(300)"/></g><circle r="11" fill="#d89a32"/><circle r="5" fill="#fff1ba"/></g>
-</defs>
-<rect width="1400" height="990" fill="url(#paper)"/>
-<rect x="15" y="15" width="1370" height="960" rx="4" fill="none" stroke="url(#gold)" stroke-width="13"/>
-<rect x="31" y="31" width="1338" height="928" fill="none" stroke="#b98432" stroke-width="2"/>
-<rect x="42" y="42" width="1316" height="906" fill="none" stroke="#e8c879" stroke-width="2"/>
-<g opacity=".95"><use href="#corner" x="42" y="42"/><use href="#corner" transform="translate(1358 42) scale(-1 1)"/><use href="#corner" transform="translate(42 948) scale(1 -1)"/><use href="#corner" transform="translate(1358 948) scale(-1 -1)"/></g>
-<g opacity=".5" fill="none" stroke="#c89b52" stroke-width="2"><path d="M90 230Q140 300 94 385T110 545M1300 120Q1250 190 1300 250T1290 370M210 920Q310 850 390 925M1010 920Q1100 850 1190 925"/></g>
-<!-- balloon cluster -->
-<g stroke="#b58a65" stroke-width="2" fill="none"><path d="M155 188Q180 330 195 515M270 160Q225 340 195 515M90 280Q140 380 195 515"/></g>
-<g><ellipse cx="145" cy="145" rx="63" ry="82" fill="url(#gold)" stroke="#b77c28" stroke-width="3"/><ellipse cx="126" cy="115" rx="23" ry="34" fill="url(#shine)"/><path d="M142 227l-7 14 13 0z" fill="#bd8732"/>
-<ellipse cx="260" cy="110" rx="58" ry="78" fill="url(#pink)" stroke="#c46c83" stroke-width="3"/><ellipse cx="242" cy="82" rx="20" ry="31" fill="url(#shine)"/><path d="M258 188l-7 13 13 0z" fill="#bd7186"/>
-<ellipse cx="86" cy="250" rx="57" ry="75" fill="url(#pink)" stroke="#c46c83" stroke-width="3"/><ellipse cx="70" cy="222" rx="18" ry="28" fill="url(#shine)"/><path d="M84 325l-7 13 13 0z" fill="#bd7186"/>
-<ellipse cx="120" cy="390" rx="46" ry="62" fill="url(#gold)" stroke="#b77c28" stroke-width="3"/><ellipse cx="108" cy="367" rx="15" ry="22" fill="url(#shine)"/></g>
-<!-- cake -->
-<g transform="translate(60 650)">
- <ellipse cx="165" cy="225" rx="148" ry="24" fill="#d9b27b" opacity=".6"/><path d="M35 145Q165 125 295 145V220Q165 248 35 220Z" fill="#f2b4a9" stroke="#b96c67" stroke-width="5"/><ellipse cx="165" cy="145" rx="130" ry="27" fill="#fff2df" stroke="#d99585" stroke-width="5"/>
- <path d="M40 148Q55 174 72 153T105 158T139 154T174 157T209 154T244 158T287 150" fill="none" stroke="#fff9ee" stroke-width="13" stroke-linecap="round"/>
- <path d="M57 75Q165 55 273 75V145Q165 165 57 145Z" fill="#f8d5c7" stroke="#c57c72" stroke-width="5"/><ellipse cx="165" cy="75" rx="108" ry="22" fill="#fff4e7" stroke="#d99a88" stroke-width="5"/>
- <path d="M70 78Q85 100 102 81T135 83T170 82T204 82T240 81T262 79" fill="none" stroke="#eaa5a0" stroke-width="10" stroke-linecap="round"/>
- <g fill="#b94e65"><circle cx="100" cy="58" r="13"/><circle cx="164" cy="49" r="14"/><circle cx="225" cy="58" r="13"/></g><g fill="#d9a34b"><circle cx="100" cy="55" r="5"/><circle cx="164" cy="46" r="5"/><circle cx="225" cy="55" r="5"/></g>
- <g><rect x="115" y="8" width="10" height="49" rx="3" fill="#fff4df"/><rect x="160" y="-2" width="10" height="58" rx="3" fill="#fff4df"/><rect x="205" y="8" width="10" height="49" rx="3" fill="#fff4df"/><path d="M120 7q-20-20 0-33q20 13 0 33M165 -3q-20-20 0-33q20 13 0 33M210 7q-20-20 0-33q20 13 0 33" fill="#ffb52e" stroke="#df8c1f" stroke-width="2"/></g>
- <g fill="#f4b4bd"><circle cx="62" cy="190" r="8"/><circle cx="95" cy="208" r="7"/><circle cx="235" cy="195" r="8"/><circle cx="270" cy="180" r="7"/></g>
-</g>
-<!-- flowers -->
-<g transform="translate(1130 870)" opacity=".8"><path d="M0 70Q-30 5 0-70M0 70Q50 10 70-35M0 70Q-60 10-85-35" fill="none" stroke="#6b8c56" stroke-width="8"/><use href="#flower" transform="translate(0 -45) scale(1.25)"/><use href="#flower" transform="translate(70 -35) scale(.8)"/><use href="#flower" transform="translate(-85 -35) scale(.9)"/><g fill="#7e9c60"><ellipse cx="-24" cy="12" rx="12" ry="29" transform="rotate(-45 -24 12)"/><ellipse cx="33" cy="19" rx="12" ry="29" transform="rotate(48 33 19)"/></g></g>
-<g transform="translate(900 80)" opacity=".35"><use href="#flower" transform="scale(.6)"/></g>
-<path d="M0 920Q350 1010 650 940T1400 920" fill="none" stroke="url(#gold)" stroke-width="16"/>
-<path d="M0 939Q350 1020 650 958T1400 939" fill="none" stroke="#fff0c4" stroke-width="4"/>
-
-<!-- Fine engraved filigree and soft printed-paper finish, inspired by the supplied certificate reference -->
-<defs>
- <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
- <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .72 0 0 0 0 .62 0 0 0 0 .45 0 0 0 .055 0"/></filter>
- <radialGradient id="cakeCream"><stop stop-color="#fffdf3"/><stop offset=".7" stop-color="#f8d7c6"/><stop offset="1" stop-color="#d98f83"/></radialGradient>
- <linearGradient id="goldFoil" x2="0" y2="1"><stop stop-color="#fff4c8"/><stop offset=".22" stop-color="#d49b3f"/><stop offset=".42" stop-color="#fff0b0"/><stop offset=".68" stop-color="#b77b2a"/><stop offset="1" stop-color="#f5d98c"/></linearGradient>
- <g id="engravedCorner" fill="none" stroke="url(#goldFoil)" stroke-linecap="round">
-  <path stroke-width="4" d="M4 178C5 82 78 5 178 4M14 142C62 140 86 104 82 65C119 92 155 66 164 25M27 166C77 158 105 130 111 97C135 119 165 111 184 80"/>
-  <path stroke-width="2.3" d="M16 111C46 109 57 83 52 54M67 20C70 53 99 64 128 53M18 157C46 148 53 125 46 105M100 12C111 38 139 42 160 31M47 176C77 171 90 154 94 134"/>
-  <path stroke-width="1.5" d="M28 92q24-9 22-34m30-30q3 27 30 31m-78 93q25-6 28-29m47-98q-5 24 20 34"/>
-  <g fill="#d6aa59" stroke="none"><circle cx="7" cy="177" r="4"/><circle cx="178" cy="4" r="4"/><circle cx="82" cy="65" r="3"/><circle cx="111" cy="97" r="3"/></g>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset=".52" stop-color="#f8f1e4"/><stop offset="1" stop-color="#efe3cf"/></linearGradient>
+ <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f6428"/><stop offset=".18" stop-color="#f5dfa0"/><stop offset=".38" stop-color="#b8873e"/><stop offset=".56" stop-color="#fff0bd"/><stop offset=".78" stop-color="#a87532"/><stop offset="1" stop-color="#e7c77f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 20H120M0 80H120" stroke="#b99b6a" stroke-opacity=".045"/><circle cx="18" cy="42" r="1" fill="#9d8053" opacity=".12"/><circle cx="88" cy="102" r="1" fill="#9d8053" opacity=".1"/></pattern>
+ <g id="corner" fill="none" stroke="url(#foil)" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="3.2" d="M12 235C12 105 105 12 235 12M25 186C91 184 130 140 126 78C169 119 220 92 231 35M38 218C104 206 148 169 157 119C185 154 225 145 252 105"/>
+  <path stroke-width="1.5" d="M26 143C69 140 85 105 77 65M91 25C95 68 135 83 172 68M29 207C72 193 82 164 72 135M145 18C154 53 187 62 218 49M60 232C103 224 124 201 130 172"/>
+  <path stroke-width="1.2" d="M48 117q29-13 25-45m45-45q5 35 43 41m-112 118q31-9 35-39m65-106q-7 32 28 44"/>
+  <g fill="#c49a55" stroke="none"><circle cx="12" cy="235" r="4"/><circle cx="235" cy="12" r="4"/><circle cx="126" cy="78" r="2.8"/><circle cx="157" cy="119" r="2.8"/></g>
  </g>
+ <g id="rosette"><circle r="23" fill="none" stroke="url(#foil)" stroke-width="1.5"/><circle r="15" fill="none" stroke="url(#foil)" stroke-width="1"/><path d="M0-31L5-5 31 0 5 5 0 31-5 5-31 0-5-5Z" fill="none" stroke="url(#foil)" stroke-width="1.4"/><circle r="4" fill="#bd9148"/></g>
 </defs>
-<rect width="1400" height="990" filter="url(#paperGrain)" opacity=".34"/>
-<g opacity=".95">
- <use href="#engravedCorner" x="35" y="35"/>
- <use href="#engravedCorner" transform="translate(1365 35) scale(-1 1)"/>
- <use href="#engravedCorner" transform="translate(35 955) scale(1 -1)"/>
- <use href="#engravedCorner" transform="translate(1365 955) scale(-1 -1)"/>
-</g>
-<g fill="none" stroke="url(#goldFoil)" opacity=".72">
- <path stroke-width="2" d="M205 50q38 30 75 0t75 0t75 0M895 50q38 30 75 0t75 0t75 0M205 940q38-30 75 0t75 0t75 0M895 940q38-30 75 0t75 0t75 0"/>
- <path stroke-width="1.5" d="M220 58q28 20 56 0t56 0t56 0M1010 58q28 20 56 0t56 0t56 0"/>
-</g>
-<!-- Delicate botanical petals around the lower cake and corner florals -->
-<g transform="translate(1180 866)" opacity=".82">
- <path d="M0 75C-10 15 18-38 72-76M8 62C60 30 89 4 106-42M-2 68C-54 32-78-5-82-47" fill="none" stroke="#718a5b" stroke-width="5"/>
- <g fill="#78965f"><ellipse cx="22" cy="18" rx="8" ry="25" transform="rotate(42 22 18)"/><ellipse cx="55" cy="-14" rx="8" ry="25" transform="rotate(48 55 -14)"/><ellipse cx="-38" cy="12" rx="8" ry="24" transform="rotate(-48 -38 12)"/></g>
- <g fill="#f8dce0" stroke="#c8878e" stroke-width="1.4"><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(0 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(60 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(120 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(180 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(240 72 -76)"/><ellipse cx="72" cy="-76" rx="9" ry="22" transform="rotate(300 72 -76)"/></g><circle cx="72" cy="-76" r="8" fill="#d6a64c"/>
-</g>
-<!-- Fine candle glow and fruit highlights for a more finished patisserie illustration -->
-<g transform="translate(60 650)">
- <ellipse cx="165" cy="215" rx="126" ry="12" fill="#9d684b" opacity=".14" filter="url(#softShadow)"/>
- <g fill="#fff1d2" opacity=".9"><ellipse cx="92" cy="61" rx="10" ry="4"/><ellipse cx="165" cy="52" rx="10" ry="4"/><ellipse cx="238" cy="61" rx="10" ry="4"/></g>
- <g fill="#d95d69" stroke="#a83c51" stroke-width="1.5"><path d="M76 118q-18-20 1-32q14 5 12 22q10-21 25-8q8 17-17 27q-11 7-21-9z"/><path d="M210 118q-18-20 1-32q14 5 12 22q10-21 25-8q8 17-17 27q-11 7-21-9z"/></g>
- <g fill="#fff4db"><circle cx="90" cy="107" r="3"/><circle cx="228" cy="107" r="3"/></g>
-</g>
+<rect width="1400" height="990" fill="url(#paper)"/><rect width="1400" height="990" fill="url(#grain)"/><ellipse cx="700" cy="390" rx="520" ry="350" fill="url(#glow)"/>
+<rect x="22" y="22" width="1356" height="946" rx="5" fill="none" stroke="url(#foil)" stroke-width="5"/>
+<rect x="34" y="34" width="1332" height="922" rx="3" fill="none" stroke="#fff9e9" stroke-width="2"/>
+<rect x="47" y="47" width="1306" height="896" fill="none" stroke="#b58a4b" stroke-opacity=".7" stroke-width="1.2"/>
+<rect x="57" y="57" width="1286" height="876" fill="none" stroke="#c7a66e" stroke-opacity=".42" stroke-width=".8"/>
+<use href="#corner" x="48" y="48"/><use href="#corner" transform="translate(1352 48) scale(-1 1)"/><use href="#corner" transform="translate(48 942) scale(1 -1)"/><use href="#corner" transform="translate(1352 942) scale(-1 -1)"/>
+<g fill="none" stroke="url(#foil)" opacity=".8"><path d="M350 70q55 34 110 0t110 0t110 0M720 70q55 34 110 0t110 0t110 0" stroke-width="1.5"/><path d="M350 920q55-34 110 0t110 0t110 0M720 920q55-34 110 0t110 0t110 0" stroke-width="1.5"/></g>
+<use href="#rosette" transform="translate(700 75) scale(.8)"/><use href="#rosette" transform="translate(700 915) scale(.72)"/>
+<g fill="none" stroke="#b58a4b" stroke-opacity=".45"><path d="M680 95h-120m160 0h120M680 895H560m160 0h120" stroke-width=".8"/><circle cx="540" cy="95" r="2" fill="#bd9148"/><circle cx="860" cy="95" r="2" fill="#bd9148"/></g>
 </svg>
