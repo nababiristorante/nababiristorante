@@ -53,6 +53,7 @@ const menu = [
   ['news','◈','Breaking News'],
   ['reviews','☆','Reviews'],
   ['hours','◷','Hours'],
+  ['certificate','✧','Certificate Studio'],
   ['logo','♛','Logo Management'],
   ['reports','▤','Reports'],
   ['contact','✉','Contact'],
@@ -4012,6 +4013,17 @@ async function render(id) {
 
   const host = $('#pageContent');
   host.innerHTML = '<div class="empty-state">Caricamento…</div>';
+
+  if (id === 'certificate') {
+    if (userRole !== 'admin') {
+      host.innerHTML = '<section class="section-card"><p>Solo l’amministratore può accedere al Certificate Studio.</p></section>';
+      return;
+    }
+    host.innerHTML = typeof window.renderCertificateStudio === 'function'
+      ? window.renderCertificateStudio()
+      : '<section class="section-card"><p class="error-text">Certificate Studio non disponibile. Ricarica la pagina.</p></section>';
+    return;
+  }
 
   try {
     if (id === 'bookings') {
