@@ -619,7 +619,7 @@ async function finishAuthenticatedLogin(u){await authorize(u);showApp();return t
 async function render(id){if(!can(id))return;closeMobileNav();current=id;buildNav();$('#pageTitle').textContent=t(labels[id]||id);$('#content').innerHTML='<div class="empty">'+t('loading')+'</div>';try{let html;
 switch(id){
  case 'dashboard':html=await dashboard();break;
- case 'certificates':if(role!=='admin')throw new Error('Solo l’amministratore può creare certificati.');html=await window.NababiCertificateCreator.page();break;
+ case 'certificates':if(role!=='admin')throw new Error('Solo l’amministratore può creare certificati.');html=await window.NababiCertificateCreator.page({db,user});break;
  case 'secret':html=await secretPage();break;
  case 'discount':html=await discountPage();break;
  case 'menu_manager':html=await menuPage();break;
