@@ -1,17 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 990" preserveAspectRatio="none" role="img" aria-label="Cornice verticale avorio e oro per certificato evento">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 990" preserveAspectRatio="none" role="img" aria-label="Cornice verticale avorio e oro con nastro e calici per evento">
 <defs>
  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset=".5" stop-color="#f9f1e7"/><stop offset="1" stop-color="#efe0ce"/></linearGradient>
  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#895c29"/><stop offset=".24" stop-color="#f1d99a"/><stop offset=".5" stop-color="#a97835"/><stop offset=".75" stop-color="#fff0bd"/><stop offset="1" stop-color="#91632d"/></linearGradient>
  <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c0714"/><stop offset=".5" stop-color="#8d2036"/><stop offset="1" stop-color="#4a0b19"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#d8b76a" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
  <pattern id="grain" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 20H80M0 60H80" stroke="#b9955e" stroke-opacity=".05"/><circle cx="19" cy="44" r="1" fill="#9d8053" opacity=".12"/></pattern>
  <g id="corner" fill="none" stroke="url(#gold)" stroke-linecap="round"><path stroke-width="2.4" d="M8 175C8 78 78 8 175 8M18 140Q82 138 88 72Q119 112 169 30M28 166Q90 150 112 105Q133 138 178 103"/><path stroke-width="1.2" d="M20 110Q56 105 53 62M66 18Q72 54 111 53M30 158Q62 142 58 119M112 12Q120 44 151 38"/><g fill="#c2944b" stroke="none"><circle cx="8" cy="175" r="3"/><circle cx="175" cy="8" r="3"/></g></g>
 </defs>
 <rect width="700" height="990" fill="url(#paper)"/><rect width="700" height="990" fill="url(#grain)"/>
 <rect x="11" y="11" width="678" height="968" rx="3" fill="none" stroke="url(#gold)" stroke-width="4"/><rect x="21" y="21" width="658" height="948" fill="none" stroke="#fff9e9" stroke-width="2"/><rect x="31" y="31" width="638" height="928" fill="none" stroke="#b58a4b" stroke-opacity=".75" stroke-width="1"/>
 <use href="#corner" x="30" y="30"/><use href="#corner" transform="translate(670 30) scale(-1 1)"/><use href="#corner" transform="translate(30 960) scale(1 -1)"/><use href="#corner" transform="translate(670 960) scale(-1 -1)"/>
-<path d="M45 800Q180 875 350 850T655 900L655 950Q440 905 250 965Q110 990 45 930Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="3"/>
-<path d="M45 815Q185 885 350 860T655 910" fill="none" stroke="#f1d89b" stroke-width="2"/>
+<!-- burgundy satin ribbon -->
+<path d="M28 24Q110 18 164 62L216 91Q190 108 164 95L85 55Q54 41 28 48Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/><path d="M85 54Q40 75 28 129Q72 111 111 72Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/><path d="M126 65Q180 34 215 5Q222 45 169 94Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/><path d="M85 54Q102 45 119 61Q107 78 91 70Z" fill="#651529" stroke="#d7b46b" stroke-width="1.4"/>
+<!-- champagne glasses -->
+<g transform="translate(55 750)" stroke="#b68b49" stroke-width="1.6" fill="url(#glass)"><path d="M8 0h48l-8 55q-16 20-32 0Z"/><path d="M32 75v45m-19 4h38" fill="none"/><path d="M14 24h36l-4 29q-14 15-28 0Z" fill="#e7c46d" fill-opacity=".52" stroke="none"/><path d="M66 7h48l-8 55q-16 20-32 0Z"/><path d="M90 82v38m-19 4h38" fill="none"/><path d="M72 30h36l-4 29q-14 15-28 0Z" fill="#e7c46d" fill-opacity=".52" stroke="none"/></g>
+<!-- gold botanical spray -->
+<g transform="translate(595 170)" fill="none" stroke="url(#gold)" stroke-width="1.6"><path d="M0 190Q-22 85 24-20M8 130q-48-6-58-45q44 1 58 45M15 88q39-8 49-49q-39 5-49 49M4 158q-33-2-45-35q32 0 45 35"/><g fill="#ead7b6" stroke="#c49a58"><circle cx="24" cy="-20" r="12"/><circle cx="39" cy="-9" r="8"/><circle cx="10" cy="-7" r="8"/><circle cx="51" cy="5" r="6"/></g></g>
+<path d="M45 800Q180 875 350 850T655 900L655 950Q440 905 250 965Q110 990 45 930Z" fill="url(#wine)" stroke="url(#gold)" stroke-width="3"/><path d="M45 815Q185 885 350 860T655 910" fill="none" stroke="#f1d89b" stroke-width="2"/>
 <path d="M45 40Q120 20 175 55" fill="none" stroke="url(#wine)" stroke-width="13"/><path d="M45 40Q120 20 175 55" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
-<g fill="none" stroke="url(#gold)" stroke-width="1.2"><path d="M90 930Q140 880 190 930M510 80Q560 35 620 80"/></g>
 <g fill="#b98a46"><circle cx="350" cy="42" r="3"/><circle cx="350" cy="948" r="3"/></g>
 </svg>
