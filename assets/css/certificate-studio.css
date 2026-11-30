@@ -45,14 +45,6 @@
 .nc-signature-mark{font:italic clamp(17px,2.4vw,25px) Georgia,serif;transform:rotate(-8deg)}
 .nc-signature i{width:85%;height:1px;margin:4px 0;background:#927548}
 .nc-signature small{font:clamp(8px,1vw,11px) Georgia,serif}
-.nc-decor{position:absolute;inset:0;pointer-events:none;z-index:0}
-.nc-decor-birthday .nc-balloons{position:absolute;top:3%;left:3%;font-size:clamp(24px,4.5vw,48px);line-height:.95;transform:rotate(-12deg)}
-.nc-decor-birthday .nc-cake{position:absolute;left:2.5%;bottom:18%;font-size:clamp(28px,5vw,54px)}
-.nc-decor-birthday .nc-flowers{position:absolute;right:3%;bottom:5%;font-size:clamp(26px,4vw,42px)}
-.nc-decor-event .nc-ribbon{position:absolute;top:1%;left:2%;font-size:clamp(42px,7vw,75px);transform:rotate(-18deg)}
-.nc-decor-event .nc-event-flower{position:absolute;right:2%;top:5%;font-size:clamp(34px,5vw,55px)}
-.nc-decor-event .nc-glasses{position:absolute;left:3%;bottom:17%;font-size:clamp(29px,5vw,52px)}
-.nc-paper-content{z-index:1}
 .nc-paper-event .nc-brand{margin-bottom:5%}
 .nc-paper-event .nc-overline{margin-top:5%}
 .nc-paper-event .nc-message{max-width:88%}
