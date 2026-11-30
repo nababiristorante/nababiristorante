@@ -20,8 +20,6 @@
             <div class="nc-paper-wrap">
               <article class="nc-paper nc-paper-birthday" id="ncDesignPreview">
                 <img class="nc-frame" src="assets/images/certificates/birthday-luxury.svg" alt="" aria-hidden="true">
-                <div class="nc-decor nc-decor-birthday" aria-hidden="true"><span class="nc-balloons">🎈<br>🎈</span><span class="nc-cake">🎂</span><span class="nc-flowers">🌸</span></div>
-                <div class="nc-decor nc-decor-event" aria-hidden="true"><span class="nc-ribbon">🎀</span><span class="nc-event-flower">💐</span><span class="nc-glasses">🥂</span></div>
                 <div class="nc-paper-content">
                   <div class="nc-brand"><span class="nc-crown">♛</span><strong>Nababi Ristorante</strong><small>Cucina Italiana, Emozioni Autentiche</small><span class="nc-flag">🇮🇹</span></div>
                   <p class="nc-overline" id="ncOverline">UN GIORNO SPECIALE</p>
