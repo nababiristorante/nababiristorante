@@ -36,6 +36,7 @@ const menu = [
   ['secret','🎁','Secret Coupon Box'],
   ['discounts','％','Discount Management'],
   ['menu_manager','🍛','Menu Manager'],
+  ['digital_menu','▣','TV Digital Menu'],
   ['qr_menu','▣','QR Menu Images'],
   ['categories','▦','Categories'],
   ['bookings','▣','Bookings'],
@@ -4325,6 +4326,35 @@ async function render(id) {
           alert(err.message || 'Operazione non riuscita.');
         } finally {
           button.disabled = false;
+        }
+      };
+      return;
+    }
+
+    if (id === 'digital_menu') {
+      if (userRole !== 'admin') {
+        host.innerHTML = '<section class="section-card"><p>Solo l’amministratore può configurare il TV Digital Menu.</p></section>';
+        return;
+      }
+      host.innerHTML = `
+        <section class="section-card">
+          <div class="section-title"><h2>Premium TV Digital Menu</h2><span class="tag">LIVE MENU</span></div>
+          <p class="help">Il display TV legge automaticamente i piatti disponibili dalla tabella menu_items. Per cambiare nome, descrizione, prezzo o foto, usa il modulo Menu Manager: le modifiche appariranno sullo schermo entro un minuto.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0">
+            <a class="gold-btn" href="digital-menu.html" target="_blank" rel="noopener" style="text-decoration:none">Apri TV Menu ↗</a>
+            <button class="outline-btn" type="button" id="copyDigitalMenuUrl">Copia link TV</button>
+          </div>
+          <div style="border:1px solid #6b542b;padding:8px;border-radius:12px;background:#050807">
+            <iframe title="Anteprima TV Digital Menu" src="digital-menu.html" style="display:block;width:100%;height:min(58vw,620px);border:0;border-radius:8px;background:#080b0b"></iframe>
+          </div>
+          <p class="help" style="margin-top:12px">TV-তে দেখাতে এই লিংকটি ব্রাউজারে খুলে Full Screen চাপুন। TV-তে ইন্টারনেট সংযোগ থাকতে হবে।</p>
+        </section>`;
+      $('#copyDigitalMenuUrl').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(new URL('digital-menu.html',window.location.href).href);
+          $('#copyDigitalMenuUrl').textContent = 'লিংক কপি হয়েছে';
+        } catch (_) {
+          $('#copyDigitalMenuUrl').textContent = 'লিংক: ' + new URL('digital-menu.html',window.location.href).href;
         }
       };
       return;
