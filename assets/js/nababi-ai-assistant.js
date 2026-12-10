@@ -18,10 +18,11 @@ if(/(hour|open|close|সময়|সময়|খোলা|বন্ধ|orari|aper
 if(/(book|booking|reserv|table|টেবিল|বুকিং|prenot|tavolo)/.test(q))return tr('booking');
 if(/(birthday|wedding|event|জন্মদিন|বিয়ে|বিয়ে|অনুষ্ঠান|compleanno|matrimonio)/.test(q))return tr('event');
 if(/(address|where|contact|phone|email|ঠিকানা|ফোন|যোগাযোগ|indirizzo|contatto|telefono)/.test(q))return tr('contact');
+if(/(recipe|cook|prepare|ingredient|রান্না|তৈরি|উপকরণ|রেসিপি|ricetta|cucin|ingredienti)/.test(q))return tr('recipe');
 const matched=dishes.filter(d=>{const values=[d.name,d.name_bn,d.name_it,d.name_en,d.category,d.description,d.description_bn,d.description_it,d.description_en].filter(Boolean).map(normalize);return values.some(v=>v&&q.includes(v))});
 if(matched.length){return matched.slice(0,5).map(d=>{const name=d['name_'+lang]||d.name||'Menu item',desc=d['description_'+lang]||d.description||'',price=d.price!=null?' · €'+Number(d.price).toFixed(2):'';return name+price+(desc?' — '+desc:'')}).join('\n')}
 if(/(menu|food|dish|eat|খাবার|মেনু|খেতে|পদ|piatto|cibo|mangiare)/.test(q)){const items=dishes.slice(0,8).map(d=>(d['name_'+lang]||d.name||'')+(d.price!=null?' (€'+Number(d.price).toFixed(2)+')':''));return items.length?tr('menu')+':\n'+items.join('\n'):tr('menuEmpty')}
-if(/(recipe|cook|prepare|ingredient|রান্না|তৈরি|উপকরণ|রেসিপি|ricetta|cucin|ingredienti)/.test(q))return tr('recipe');
+
 return tr('fallback')}
 async function loadKnowledge(){try{if(!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)return;db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);const [k,m]=await Promise.all([db.from('site_settings').select('setting_value').eq('setting_key','nababi_ai_knowledge').maybeSingle(),db.from('menu_items').select('name,name_it,name_en,name_bn,description,description_it,description_en,description_bn,category,price,is_available').eq('is_available',true).limit(100)]);if(!k.error&&k.data?.setting_value){try{faq=JSON.parse(k.data.setting_value)||[]}catch(e){console.warn('NABABI AI knowledge format error',e)}}if(!m.error)dishes=m.data||[]}catch(e){console.warn('NABABI AI data unavailable',e)}}
 function respond(text){addMessage(text,'user');const wait=document.createElement('div');wait.className='nababi-ai-message is-assistant';wait.textContent=tr('thinking');chat.append(wait);chat.scrollTop=chat.scrollHeight;window.setTimeout(()=>{const answer=answerQuestion(text);wait.textContent=answer;chat.scrollTop=chat.scrollHeight;if($('#nababiAiSpeak')?.checked)say(answer)},220)}
