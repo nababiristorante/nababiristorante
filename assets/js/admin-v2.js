@@ -482,6 +482,36 @@ async function saveHomepageBackground(e){
 }
 
 
+function makeAssistantKeywords(question,answer){
+ const source=String(question||'')+' '+String(answer||'');
+ const normalized=source.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N}\\s]/gu,' ').replace(/\\s+/g,' ').trim();
+ const stop=new Set('আমি আমরা আপনি আপনার আমাদের আপনাদের কি কী কেন কিভাবে কীভাবে কখন কোথায় কোথায় কোথা থেকে কত কেমন এবং অথবা কিন্তু হলে হবে আছে ছিল থাকে জন্য থেকে দিয়ে দিয়ে করা করতে করে হয় হয় হবে এই সেই একটি এক আর তো যে না খুব অনেক সব প্রতিদিন'.split(' '));
+ const words=normalized.split(' ').filter(w=>w.length>1&&!stop.has(w));
+ const result=[];
+ const add=value=>{const v=String(value||'').trim();if(v&&!result.some(x=>x.toLocaleLowerCase()===v.toLocaleLowerCase()))result.push(v)};
+ words.forEach(add);
+ const topicMap=[
+  [/খোলার সময়|খোলার সময়|কখন খোলা|খোলা থাকে|বন্ধ থাকে|সময় সূচি|সময়সূচি/,'opening hours, orari apertura, orari del ristorante'],
+  [/বুকিং|রিজার্ভ|সংরক্ষণ|টেবিল/,'booking, reservation, prenotazione, tavolo'],
+  [/মেনু|খাবার|খাবারের|পদ|বিরিয়ানি|বিরিয়ানি|পাস্তা|পিজ্জা|পিৎজা/,'menu, food, piatti, cibo'],
+  [/জন্মদিন|জন্ম দিন|বার্থডে/,'birthday, compleanno'],
+  [/বিয়ে|বিয়ে|বিবাহ|বিবাহের|অনুষ্ঠান|ইভেন্ট/,'wedding, event, matrimonio, evento'],
+  [/ঠিকানা|কোথায়|কোথায়|লোকেশন/,'address, location, indirizzo'],
+  [/ফোন|মোবাইল|যোগাযোগ|হোয়াটসঅ্যাপ|হোয়াটসঅ্যাপ|ইমেইল/,'contact, phone, email, contatti, telefono'],
+  [/দাম|মূল্য|খরচ|চার্জ|পেমেন্ট|পেমেন্টের/,'price, cost, payment, prezzo, pagamento'],
+  [/ডেলিভারি|বাড়িতে|বাড়িতে/,'delivery, consegna a domicilio'],
+  [/পার্কিং|গাড়ি|গাড়ি/,'parking, parcheggio'],
+  [/হালাল|হালাল খাবার/,'halal food, cibo halal']
+ ];
+ for(const [pattern,terms] of topicMap)if(pattern.test(source))terms.split(',').forEach(add);
+ return result.slice(0,32);
+}
+document.addEventListener('input',event=>{
+ const form=event.target.closest('#assistantKnowledgeForm');
+ if(!form||!['question_bn','answer_bn'].includes(event.target.name))return;
+ const keywordField=form.elements.keywords;
+ if(keywordField)keywordField.value=makeAssistantKeywords(form.elements.question_bn.value,form.elements.answer_bn.value).join(', ');
+});
 let assistantKnowledgeRows=[];
 async function assistantKnowledgePage(){
  if(role!=='admin')throw new Error('Admin only.');
@@ -489,11 +519,11 @@ async function assistantKnowledgePage(){
  if(r.error)throw r.error;
  try{assistantKnowledgeRows=r.data?.setting_value?JSON.parse(r.data.setting_value):[];if(!Array.isArray(assistantKnowledgeRows))assistantKnowledgeRows=[];}catch(e){assistantKnowledgeRows=[];}
  const rows=assistantKnowledgeRows.map((x,i)=>'<article class="nababi-ai-knowledge-row"><div><strong>'+esc(x.question_bn||'প্রশ্ন')+'</strong><p>'+esc(x.answer_bn||'')+'</p></div><button type="button" class="danger-button" data-assistant-delete="'+i+'">মুছুন</button></article>').join('');
- return '<section class="panel"><p class="eyebrow">NABABI · FREE KNOWLEDGE ASSISTANT</p><h2>NABABI AI — বাংলা তথ্য যোগ করুন</h2><p class="help">শুধু বাংলায় প্রশ্ন ও উত্তর লিখুন। ইংরেজি বা ইতালিয়ান ঘর পূরণ করার প্রয়োজন নেই। সংরক্ষিত তথ্য ওয়েবসাইটের AI ব্যবহার করবে।</p></section><section class="panel"><h2>নতুন তথ্য যোগ করুন</h2><form id="assistantKnowledgeForm" class="admin-form"><label class="field">প্রশ্ন · বাংলা<input name="question_bn" required maxlength="250" placeholder="যেমন: বিরিয়ানি কীভাবে তৈরি হয়?"></label><label class="field">উত্তর · বাংলা<textarea name="answer_bn" required rows="6" maxlength="5000" placeholder="উপকরণ, রান্নার ধাপ বা বুকিংয়ের নিয়ম বাংলায় লিখুন"></textarea></label><label class="field">সহজে খুঁজে পাওয়ার শব্দ (ঐচ্ছিক)<input name="keywords" maxlength="500" placeholder="বিরিয়ানি, চাল, মসলা"></label><div class="form-actions"><button class="gold-button" type="submit">বাংলা তথ্য সংরক্ষণ করুন</button></div><p id="assistantKnowledgeStatus" class="message" aria-live="polite"></p></form></section><section class="panel"><h2>সংরক্ষিত তথ্য ('+assistantKnowledgeRows.length+')</h2><div class="nababi-ai-knowledge-list">'+(rows||'<div class="empty">এখনো কোনো তথ্য যোগ করা হয়নি।</div>')+'</div></section>';
+ return '<section class="panel"><p class="eyebrow">NABABI · FREE KNOWLEDGE ASSISTANT</p><h2>NABABI AI — বাংলা তথ্য যোগ করুন</h2><p class="help">শুধু বাংলায় প্রশ্ন ও উত্তর লিখুন। ইংরেজি বা ইতালিয়ান ঘর পূরণ করার প্রয়োজন নেই। সংরক্ষিত তথ্য ওয়েবসাইটের AI ব্যবহার করবে।</p></section><section class="panel"><h2>নতুন তথ্য যোগ করুন</h2><form id="assistantKnowledgeForm" class="admin-form"><label class="field">প্রশ্ন · বাংলা<input name="question_bn" required maxlength="250" placeholder="যেমন: বিরিয়ানি কীভাবে তৈরি হয়?"></label><label class="field">উত্তর · বাংলা<textarea name="answer_bn" required rows="6" maxlength="5000" placeholder="উপকরণ, রান্নার ধাপ বা বুকিংয়ের নিয়ম বাংলায় লিখুন"></textarea></label><label class="field">সহজে খুঁজে পাওয়ার শব্দ · অটোমেটিক<input name="keywords" maxlength="700" placeholder="প্রশ্ন ও উত্তর লিখলে এখানে শব্দ তৈরি হবে" readonly aria-describedby="assistantKeywordsHelp"></label><small id="assistantKeywordsHelp" class="help">প্রশ্ন ও উত্তর থেকে শব্দগুলো স্বয়ংক্রিয়ভাবে তৈরি হবে। চাইলে সংরক্ষণের আগে দেখে নিতে পারবেন।</small><div class="form-actions"><button class="gold-button" type="submit">বাংলা তথ্য সংরক্ষণ করুন</button></div><p id="assistantKnowledgeStatus" class="message" aria-live="polite"></p></form></section><section class="panel"><h2>সংরক্ষিত তথ্য ('+assistantKnowledgeRows.length+')</h2><div class="nababi-ai-knowledge-list">'+(rows||'<div class="empty">এখনো কোনো তথ্য যোগ করা হয়নি।</div>')+'</div></section>';
 }
 async function saveAssistantKnowledge(e){
  e.preventDefault();if(role!=='admin')throw new Error('Admin only.');
- const form=e.target,fd=new FormData(form),question_bn=String(fd.get('question_bn')||'').trim(),answer_bn=String(fd.get('answer_bn')||'').trim(),keywords=String(fd.get('keywords')||'').split(',').map(x=>x.trim()).filter(Boolean);
+ const form=e.target,fd=new FormData(form),question_bn=String(fd.get('question_bn')||'').trim(),answer_bn=String(fd.get('answer_bn')||'').trim(),keywords=makeAssistantKeywords(question_bn,answer_bn);
  if(!question_bn||!answer_bn)throw new Error('বাংলা প্রশ্ন ও উত্তর—দুটিই লিখুন।');
  const item={question_bn,answer_bn,keywords};
  const nextRows=[...assistantKnowledgeRows,item];
