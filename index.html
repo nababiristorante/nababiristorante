@@ -1,157 +1,94 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07172d">
-  <meta name="description" content="Nababi Ristorante">
-  <title>NABABI RISTORANTE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --navy: #07172d;
-      --navy-light: #102747;
-      --gold: #d7b36a;
-      --gold-soft: rgba(215,179,106,.42);
-      --ivory: #f4eddf;
-      --burgundy: #702b38;
-    }
-    * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    body {
-      min-height: 100svh;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(35,65,101,.48) 0%, rgba(12,32,58,.28) 34%, transparent 68%),
-        radial-gradient(ellipse at 12% 100%, rgba(112,43,56,.20), transparent 38%),
-        linear-gradient(135deg, #061326 0%, var(--navy) 48%, #0b1d35 100%);
-      color: var(--ivory);
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .15;
-      background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px);
-      mix-blend-mode: soft-light;
-      z-index: -1;
-    }
-    .stage {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: min(100% - 34px, 1500px);
-      min-height: min(100svh - 34px, 940px);
-      padding: clamp(32px, 8vw, 110px) 20px;
-      border: 1px solid var(--gold-soft);
-      outline: 1px solid rgba(215,179,106,.13);
-      outline-offset: 7px;
-      text-align: center;
-    }
-    .stage::before, .stage::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      width: min(38vw, 390px);
-      height: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: .8;
-    }
-    .stage::before { top: clamp(34px, 8vh, 78px); }
-    .stage::after { bottom: clamp(34px, 8vh, 78px); }
-    .corner {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-color: var(--gold);
-      opacity: .8;
-    }
-    .corner.tl { top: 13px; left: 13px; border-top: 1px solid; border-left: 1px solid; }
-    .corner.tr { top: 13px; right: 13px; border-top: 1px solid; border-right: 1px solid; }
-    .corner.bl { bottom: 13px; left: 13px; border-bottom: 1px solid; border-left: 1px solid; }
-    .corner.br { bottom: 13px; right: 13px; border-bottom: 1px solid; border-right: 1px solid; }
-    .wordmark {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(1px, .7vw, 10px);
-      transform: translateY(-1.5%);
-    }
-    .name-main {
-      display: block;
-      color: var(--ivory);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(4.2rem, 13.5vw, 12.5rem);
-      font-weight: 500;
-      letter-spacing: .105em;
-      line-height: .78;
-      padding-left: .105em;
-      text-shadow: 0 8px 34px rgba(0,0,0,.24);
-    }
-    .name-sub {
-      display: block;
-      color: var(--gold);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.05rem, 3.2vw, 2.8rem);
-      font-weight: 500;
-      letter-spacing: .48em;
-      line-height: 1;
-      padding-left: .48em;
-      margin-top: clamp(18px, 3vw, 34px);
-    }
-    .ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: min(52vw, 300px);
-      margin-top: clamp(28px, 5vw, 54px);
-      color: var(--gold);
-    }
-    .ornament::before, .ornament::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-    .ornament::after { transform: scaleX(-1); }
-    .ornament span {
-      width: 7px;
-      height: 7px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
-    }
-    @media (max-width: 520px) {
-      .stage { width: calc(100% - 24px); min-height: calc(100svh - 24px); padding-inline: 12px; }
-      .corner { width: 22px; height: 22px; }
-      .name-main { letter-spacing: .075em; padding-left: .075em; }
-      .name-sub { letter-spacing: .34em; padding-left: .34em; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c32">
+<meta name="description" content="Nababi Ristorante — sapori bengalesi e ospitalità italiana.">
+<title>Nababi Ristorante | Cucina e ospitalità</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#173c32;--green2:#245444;--gold:#d5a744;--gold2:#f0d48b;--cream:#fff4df;--paper:#fbf6eb;--red:#8d263d;--ink:#30251d;--muted:#75695e;--blue:#263c59;--orange:#e88b36;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}.wrap{width:min(1200px,91%);margin:auto}.eyebrow{color:var(--red);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.section-head{text-align:center;margin:0 auto 30px}.section-head h2{font:600 clamp(2rem,4vw,3rem)/1.1 var(--serif);margin:8px 0;color:var(--green)}.section-head p{color:var(--muted);margin:8px 0}.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:12px auto}.ornament:before,.ornament:after{content:"";width:48px;height:1px;background:var(--gold)}
+.topbar{background:#102a24;color:#f5e6c6;font-size:.75rem;letter-spacing:.06em}.topbar .wrap{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}.toplinks{display:flex;gap:18px}.header{position:sticky;top:0;z-index:20;background:rgba(255,244,223,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(213,167,68,.45);box-shadow:0 5px 22px #3828190d}.navrow{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;min-width:210px}.crown{width:53px;height:53px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.75rem;background:#fff9ec}.brand strong{display:block;font:700 1.45rem/.95 var(--serif);letter-spacing:.06em;color:#321c13}.brand small{display:block;margin-top:6px;color:var(--green);font:italic .76rem var(--serif)}.navlinks{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}.navlinks a{font-size:.82rem;font-weight:700;color:#34251d}.navlinks a:hover{color:var(--red)}.navtools{display:flex;align-items:center;gap:12px}.lang{border:0;background:transparent;color:var(--green);font-weight:700;padding:10px}.admin{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:1.1rem}.mobile-toggle{display:none;background:var(--green);color:white;border:0;border-radius:8px;padding:10px 13px;font-size:1.2rem}
+.hero{min-height:620px;position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;overflow:hidden;background:var(--green);isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102c25 0%,rgba(16,44,37,.96) 34%,rgba(16,44,37,.2) 75%,rgba(16,44,37,.08))}.hero-copy{padding:80px 0 90px max(4.5vw,calc((100vw - 1200px)/2));color:#fff7e8;position:relative;z-index:2}.hero-kicker{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.hero-kicker:before{content:"";width:34px;height:1px;background:var(--gold)}.hero h1{font:600 clamp(3.2rem,6.6vw,6.2rem)/.98 var(--serif);margin:22px 0 18px;max-width:620px}.hero h1 em{display:block;color:var(--gold2);font-weight:400}.hero-copy p{max-width:470px;color:#f0e5d4;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:5px;font-weight:700;font-size:.82rem;transition:.2s}.btn-gold{background:var(--gold);color:#251b12;border:1px solid var(--gold)}.btn-outline{border:1px solid #f7e7c7;color:#fff4df}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.hero-image{height:100%;min-height:620px;position:relative}.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center}.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,60,50,.35),transparent 40%),linear-gradient(0deg,rgba(16,44,37,.18),transparent 45%)}.hero-stamp{position:absolute;right:5%;bottom:8%;z-index:2;border:1px solid var(--gold2);outline:1px solid #f0d48b88;outline-offset:5px;background:#173c32e8;color:var(--gold2);padding:16px 22px;text-align:center;font:italic 1.2rem var(--serif)}
+.feature-strip{background:var(--cream);border-bottom:1px solid #e8d4a9}.features{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.feature{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;border-right:1px solid #e3d1aa}.feature:last-child{border:0}.feature-icon{color:var(--red);font-size:1.55rem}.feature strong{display:block;color:var(--green);font:600 1rem var(--serif)}.feature small{color:var(--muted);font-size:.72rem}
+.menu-section{padding:76px 0 68px;background:var(--paper)}.category-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 25px}.category{border:1px solid #d8c39b;background:#fffaf0;color:var(--green);border-radius:99px;padding:9px 16px;font-weight:700;font-size:.78rem}.category.active,.category:hover{background:var(--green);color:white;border-color:var(--green)}.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.food-card{border:1px solid #ead8b4;border-radius:13px;overflow:hidden;background:white;box-shadow:0 8px 25px #49351b0d;cursor:pointer;position:relative}.food-card img{width:100%;height:240px;object-fit:cover;transition:transform .35s}.food-card:hover img{transform:scale(1.045)}.food-card figcaption{padding:13px 15px;font:600 1.1rem var(--serif);color:var(--green)}.food-card figcaption small{display:block;font:500 .68rem var(--sans);color:var(--muted);margin-top:4px}.zoom-hint{position:absolute;top:12px;right:12px;background:#fff4dfee;color:var(--green);padding:7px 10px;border-radius:30px;font-size:.7rem;font-weight:700}
+.order-band{background:linear-gradient(100deg,#751d34,var(--red),#6c1d32);color:#fff4df;padding:28px 0;position:relative;overflow:hidden}.order-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.order-inner h2{font:600 clamp(1.8rem,3vw,2.6rem) var(--serif);margin:0}.order-inner p{margin:5px 0 0;color:#f6dce0}.whatsapp{background:#16a34a;color:white;border:2px solid #b7f7c7;border-radius:50px;padding:14px 24px;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.about{padding:78px 0;background:#fff9ed}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.about-media{position:relative}.about-media img{width:100%;height:390px;object-fit:cover;border-radius:12px;box-shadow:16px 16px 0 #e7d4a9}.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border:2px solid white;border-radius:50%;background:#173c32d9;color:white;font-size:1.5rem}.about-copy h2{font:600 clamp(2rem,4vw,3rem) var(--serif);color:var(--green);margin:8px 0 15px}.about-copy p{color:#65594f;line-height:1.9}.about-copy .btn{margin-top:12px}
+.gallery{padding:76px 0;background:var(--paper)}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.gallery-grid button{padding:0;border:0;border-radius:10px;overflow:hidden;background:none;position:relative}.gallery-grid img{width:100%;height:205px;object-fit:cover;transition:transform .35s}.gallery-grid button:hover img{transform:scale(1.06)}.gallery-grid button:after{content:"＋";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:2rem;background:#102a2455;opacity:0;transition:.2s}.gallery-grid button:hover:after{opacity:1}
+.booking{padding:76px 0;background:linear-gradient(130deg,#14392f,#20513f);color:#fff4df;position:relative}.booking .section-head h2{color:#fff4df}.booking .section-head p{color:#e2d5bc}.booking-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:stretch}.booking-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.booking-type{background:linear-gradient(145deg,#fff1ce,#e7bd60);color:#382514;border:1px solid #f7d98e;border-radius:12px;padding:24px 12px;text-align:center;min-height:160px;box-shadow:0 9px 18px #0002}.booking-type .ico{font-size:2rem;display:block;margin-bottom:12px}.booking-type strong{font:600 1.05rem var(--serif)}.booking-type small{display:block;margin-top:7px;color:#76572c;font-size:.72rem}.booking-type.selected{outline:3px solid white;outline-offset:2px}.booking-form{border:1px solid #d5a74488;border-radius:12px;padding:23px;background:#0e2b24}.booking-form h3{font:600 1.5rem var(--serif);margin:0 0 8px;color:var(--gold2)}.booking-form p{color:#e2d5bc;font-size:.84rem;line-height:1.6}.field{width:100%;border:1px solid #d9c99f;border-radius:7px;background:#fffaf0;color:#2d251e;padding:13px 14px;margin:6px 0 12px}.booking-form .btn{width:100%;border:0}.status-check{margin-top:25px;border-top:1px solid #d5a74466;padding-top:20px}.status-row{display:flex;gap:8px}.status-row .field{margin:0}.status-note{font-size:.75rem!important;color:#d9cba9!important;margin:10px 0 0}
+.reviews{padding:56px 0;background:var(--cream)}.review-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review-link{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #e2c98e;background:#fffaf0;border-radius:10px}.review-link b{display:block;color:var(--green);font:600 1.1rem var(--serif)}.review-link small{color:var(--muted)}.review-symbol{font-size:1.8rem;color:var(--red)}
+.contact{padding:76px 0;background:#fff9ed}.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}.map-panel{min-height:330px;border-radius:12px;overflow:hidden;background:#e8dfcb;display:grid;place-items:center;text-align:center;padding:25px;background-image:linear-gradient(#173c321c,#173c321c),url("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85");background-size:cover;background-position:center}.map-card{background:#fff8e9ed;border:1px solid var(--gold);padding:24px;border-radius:10px;max-width:310px}.map-card h3{font:600 1.5rem var(--serif);color:var(--green);margin:0 0 8px}.contact-details{display:grid;gap:12px}.contact-item{padding:17px;border-bottom:1px solid #e7d8b8}.contact-item strong{display:block;color:var(--green);font:600 1.15rem var(--serif);margin-bottom:5px}.contact-item span{color:var(--muted);font-size:.88rem}.delivery{display:flex;align-items:center;gap:14px;background:#fff0d0;border:1px solid #e6c778;padding:18px;border-radius:10px;margin-top:12px}.delivery-icon{font-size:2rem;color:var(--red)}.delivery strong{display:block;color:var(--green);font:600 1.15rem var(--serif)}.delivery small{color:var(--muted)}
+.footer{background:#102a24;color:#f5e6c6;padding:38px 0 20px;border-top:4px solid var(--gold)}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:25px}.footer h3{font:600 1.25rem var(--serif);color:var(--gold2);margin:0 0 12px}.footer p,.footer a{color:#d8cbb1;font-size:.82rem;line-height:1.8}.footer-links{display:grid;gap:5px}.copyright{border-top:1px solid #d5a74455;margin-top:28px;padding-top:18px;text-align:center;color:#b9ad96;font-size:.72rem}
+.modal{position:fixed;inset:0;z-index:50;background:#071b16ed;display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modal img{max-width:min(100%,1000px);max-height:82vh;object-fit:contain;border:2px solid var(--gold);border-radius:8px}.modal-close{position:absolute;top:18px;right:22px;background:#fff4df;color:#173c32;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem}
+@media(max-width:980px){.navlinks{gap:12px}.navlinks a{font-size:.72rem}.brand{min-width:auto}.hero{grid-template-columns:1fr .9fr}.hero-copy{padding-left:5vw}.food-grid{grid-template-columns:repeat(2,1fr)}.booking-grid,.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.topbar .wrap{justify-content:center}.toplinks{display:none}.navrow{min-height:74px}.mobile-toggle{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:10px 5% 18px;box-shadow:0 12px 20px #0002;align-items:stretch;flex-direction:column}.navlinks.open{display:flex}.navlinks a{padding:11px 0;border-bottom:1px solid #e6d6b5;font-size:.85rem}.navtools{margin-left:auto}.hero{display:block;min-height:670px}.hero:before{background:linear-gradient(90deg,#102c25eF,#102c25b8),linear-gradient(0deg,#102c25aa,transparent)}.hero-copy{padding:88px 6% 100px}.hero-image{position:absolute;inset:0;min-height:0;z-index:-1}.hero-image img{height:100%;opacity:.65}.hero h1{font-size:clamp(3.4rem,13vw,5.5rem)}.hero-stamp{right:7%;bottom:5%;font-size:1rem}.features{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2){border-right:0}.feature:nth-child(-n+2){border-bottom:1px solid #e3d1aa}.about-grid{grid-template-columns:1fr;gap:32px}.about-media img{height:300px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.booking-options{grid-template-columns:1fr}.booking-type{min-height:110px}.review-actions{grid-template-columns:1fr}.contact-grid{gap:16px}}
+@media(max-width:480px){.brand strong{font-size:1.12rem}.brand small{font-size:.65rem}.crown{width:43px;height:43px}.lang{padding:7px;font-size:.8rem}.admin{width:37px;height:37px}.hero{min-height:650px}.hero-copy{padding-top:76px}.hero-actions{flex-direction:column;align-items:stretch;max-width:290px}.food-grid{grid-template-columns:1fr}.food-card img{height:240px}.order-inner{align-items:flex-start;flex-direction:column}.whatsapp{width:100%;justify-content:center}.footer-grid{grid-template-columns:1fr}.status-row{flex-direction:column}.gallery-grid img{height:150px}.section-head{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="stage" aria-label="Nababi Ristorante">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
-    <div class="wordmark">
-      <span class="name-main">NABABI</span>
-      <span class="name-sub">RISTORANTE</span>
-      <span class="ornament" aria-hidden="true"><span></span></span>
-    </div>
-  </main>
+<div class="topbar"><div class="wrap"><span>✦ ROMA · CUCINA ITALIANA & BANGLADESE ✦</span><div class="toplinks"><a href="#contatti">Orari e posizione</a><a href="#prenota">Prenota un tavolo</a></div></div></div>
+<header class="header"><div class="wrap navrow">
+<a class="brand" href="#home" aria-label="Nababi Ristorante home"><span class="crown">♛</span><span><strong>NABABI<br>RISTORANTE</strong><small>Cucina Italiana & Bangladese</small></span></a>
+<button class="mobile-toggle" id="mobileToggle" aria-label="Apri navigazione" aria-expanded="false">☰</button>
+<nav class="navlinks" id="navlinks" aria-label="Navigazione"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#prenota">Table Booking</a><a href="#reviews">Reviews</a><a href="#contatti">Contact</a></nav>
+<div class="navtools"><select class="lang" aria-label="Seleziona lingua"><option>🇮🇹 IT</option><option>🇬🇧 EN</option><option>🇧🇩 বাংলা</option></select><a class="admin" href="/admin" aria-label="Admin login" title="Admin login">♙</a></div>
+</div></header>
+<main id="home">
+<section class="hero">
+<div class="hero-copy"><div class="hero-kicker">Benvenuti da Nababi Ristorante</div><h1>Un mondo di sapori,<em>un posto da amare.</em></h1><p>La ricchezza della cucina bangladese incontra il calore dell'ospitalità italiana. Sapori autentici, momenti speciali e un'accoglienza che ti fa sentire a casa.</p><div class="hero-actions"><a class="btn btn-gold" href="#menu">Scopri il menu <span>↗</span></a><a class="btn btn-outline" href="#prenota">Prenota un tavolo</a></div></div>
+<div class="hero-image"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1600&q=90" alt="Piatto tradizionale di biryani servito con cura" fetchpriority="high"><div class="hero-stamp">Sapori autentici<br>✦ dal cuore ✦</div></div>
+</section>
+<div class="feature-strip"><div class="wrap features"><div class="feature"><span class="feature-icon">✦</span><div><strong>Ingredienti selezionati</strong><small>Qualità e freschezza</small></div></div><div class="feature"><span class="feature-icon">♨</span><div><strong>Preparato con passione</strong><small>Tradizione e gusto</small></div></div><div class="feature"><span class="feature-icon">♡</span><div><strong>Ospitalità autentica</strong><small>Un'accoglienza speciale</small></div></div><div class="feature"><span class="feature-icon">✧</span><div><strong>Momenti da ricordare</strong><small>Per ogni occasione</small></div></div></div></div>
+<section class="menu-section" id="menu"><div class="wrap"><div class="section-head"><span class="eyebrow">I sapori di Nababi</span><h2>Il Nostro Menu</h2><div class="ornament">✧</div><p>Una selezione speciale di piatti, preparati con passione.</p></div>
+<div class="category-row"><button class="category active" data-filter="all">Tutti</button><button class="category" data-filter="biryani">Biryani</button><button class="category" data-filter="main">Piatti principali</button><button class="category" data-filter="drinks">Bevande</button><button class="category" data-filter="dessert">Dessert</button></div>
+<div class="food-grid">
+<figure class="food-card" data-category="biryani"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=85" alt="Biryani con riso aromatico"><figcaption>Biryani<small>Specialità della casa</small></figcaption></figure>
+<figure class="food-card" data-category="main"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85" alt="Piatto tradizionale al curry"><figcaption>Piatti tradizionali<small>Ricette ricche di sapore</small></figcaption></figure>
+<figure class="food-card" data-category="main"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=85" alt="Piatto indiano con spezie"><figcaption>Specialità dello chef<small>Una selezione da scoprire</small></figcaption></figure>
+<figure class="food-card" data-category="main"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Piatto alla griglia"><figcaption>Griglia & kebab<small>Profumi e aromi autentici</small></figcaption></figure>
+<figure class="food-card" data-category="drinks"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" alt="Bevanda fresca colorata"><figcaption>Bevande & Borhani<small>Freschezza in ogni sorso</small></figcaption></figure>
+<figure class="food-card" data-category="dessert"><span class="zoom-hint">＋ Ingrandisci</span><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Dessert decorato"><figcaption>Dolci & dessert<small>Il finale perfetto</small></figcaption></figure>
+</div></div></section>
+<section class="order-band"><div class="wrap order-inner"><div><h2>Ordina Ora!</h2><p>Hai voglia di qualcosa di speciale? Contattaci per il tuo ordine.</p></div><a class="whatsapp" href="#contatti"><span style="font-size:1.5rem">◉</span> Ordina su WhatsApp <span>→</span></a></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div class="about-media"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Interno accogliente di un ristorante"><button class="play" type="button" aria-label="Video del ristorante" title="Video in arrivo">▶</button></div><div class="about-copy"><span class="eyebrow">La nostra storia</span><h2>Più di un ristorante.<br>Un incontro di culture.</h2><p>NABABI RISTORANTE nasce dalla passione per la buona cucina e dal desiderio di condividere sapori, tradizioni e ospitalità. Qui la ricchezza della cucina bangladese incontra il piacere della tavola italiana, in un ambiente curato e accogliente.</p><p>Ogni visita è un'occasione per stare insieme, celebrare e scoprire qualcosa di nuovo.</p><a class="btn btn-gold" href="#contatti">Scopri di più ↗</a></div></div></section>
+<section class="gallery" id="gallery"><div class="wrap"><div class="section-head"><span class="eyebrow">I nostri momenti</span><h2>La Nostra Galleria</h2><div class="ornament">✧</div><p>Uno sguardo ai piatti e all'atmosfera di Nababi.</p></div><div class="gallery-grid">
+<button type="button"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Sala del ristorante"></button><button type="button"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80" alt="Piatto della cucina"></button><button type="button"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Tavoli apparecchiati"></button><button type="button"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Dessert"></button><button type="button"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Piatto alla griglia"></button><button type="button"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80" alt="Bevande fresche"></button><button type="button"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=700&q=80" alt="Ambiente ristorante"></button><button type="button"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Piatto servito"></button>
+</div></div></section>
+<section class="booking" id="prenota"><div class="wrap"><div class="section-head"><span class="eyebrow" style="color:#f0d48b">Un'occasione speciale</span><h2>Prenota il Tuo Tavolo</h2><p>Scegli il tipo di prenotazione più adatto alla tua occasione.</p></div><div class="booking-grid"><div class="booking-options">
+<button class="booking-type selected" data-type="Tavolo normale"><span class="ico">♧</span><strong>Tavolo Normale</strong><small>Una piacevole uscita</small></button>
+<button class="booking-type" data-type="Compleanno"><span class="ico">♕</span><strong>Compleanno</strong><small>Festeggia con noi</small></button>
+<button class="booking-type" data-type="Evento"><span class="ico">✧</span><strong>Eventi</strong><small>Momenti indimenticabili</small></button>
+<div class="booking-form"><h3 id="bookingTitle">Tavolo normale</h3><p>Per inviare una richiesta di prenotazione, contattaci. I dettagli definitivi e la conferma saranno comunicati dal ristorante.</p><input class="field" id="guestName" placeholder="Il tuo nome" autocomplete="name"><input class="field" id="guestDate" type="date" aria-label="Data desiderata"><input class="field" id="guestCount" type="number" min="1" max="30" placeholder="Numero di persone"><button class="btn btn-gold" id="bookingRequest" type="button">Invia richiesta</button>
+<div class="status-check"><h3>Verifica la tua prenotazione</h3><p>Inserisci il codice ricevuto dal ristorante per controllare lo stato.</p><div class="status-row"><input class="field" id="bookingCode" placeholder="Codice prenotazione"><button class="btn btn-gold" id="checkCode" type="button">Verifica</button></div><p class="status-note" id="statusMessage">La verifica online sarà attivata quando il sistema di prenotazione sarà collegato all'Admin.</p></div></div>
+</div></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><div class="section-head"><span class="eyebrow">La tua opinione conta</span><h2>Condividi la tua esperienza</h2><p>Il tuo feedback ci aiuta a migliorare ogni giorno.</p></div><div class="review-actions"><a class="review-link" href="https://www.google.com/search?q=Nababi+Ristorante+Roma" target="_blank" rel="noopener"><span class="review-symbol">★</span><span><b>Lascia una recensione</b><small>Condividi la tua esperienza</small></span></a><a class="review-link" href="https://www.google.com/search?q=Nababi+Ristorante+Roma" target="_blank" rel="noopener"><span class="review-symbol" style="color:#4285f4">G</span><span><b>Google Review</b><small>Apri Google</small></span></a><a class="review-link" href="#contatti"><span class="review-symbol">✉</span><span><b>Contattaci</b><small>Invia un messaggio</small></span></a></div></div></section>
+<section class="contact" id="contatti"><div class="wrap"><div class="section-head"><span class="eyebrow">Vieni a trovarci</span><h2>Contatti & Posizione</h2><p>Saremo felici di accoglierti da Nababi Ristorante.</p></div><div class="contact-grid"><div class="map-panel"><div class="map-card"><h3>La Nostra Posizione</h3><p>Apri Google Maps per trovare Nababi Ristorante.</p><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Nababi+Ristorante" target="_blank" rel="noopener">Apri Google Maps ↗</a></div></div><div class="contact-details"><div class="contact-item"><strong>☎ WhatsApp & Telefono</strong><span>Numero da configurare con il contatto ufficiale del ristorante.</span></div><div class="contact-item"><strong>⌖ Indirizzo</strong><span>Indirizzo ufficiale da inserire.</span></div><div class="contact-item"><strong>◷ Orari di apertura</strong><span>Orari ufficiali da inserire.</span></div><a class="delivery" href="#contatti"><span class="delivery-icon">➜</span><span><strong>Delivery Online</strong><small>Inserire qui il link del servizio delivery.</small></span></a></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div><h3>♛ NABABI RISTORANTE</h3><p>Cucina Italiana & Bangladese.<br>Un incontro di sapori, cultura e ospitalità.</p></div><div><h3>Esplora</h3><div class="footer-links"><a href="#menu">Il Menu</a><a href="#about">About Us</a><a href="#gallery">Galleria</a><a href="#prenota">Prenotazioni</a></div></div><div><h3>Informazioni</h3><div class="footer-links"><a href="#reviews">Recensioni</a><a href="#contatti">Contatti</a><a href="/admin">Admin Login</a></div></div><div><h3>Seguici</h3><p>Instagram · Facebook · TikTok</p><p>Grazie per averci scelto!</p></div></div><div class="copyright">© <span id="year"></span> Nababi Ristorante. Tutti i diritti riservati.</div></div></footer>
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Immagine ingrandita"><button class="modal-close" id="modalClose" aria-label="Chiudi">×</button><img id="modalImage" src="" alt=""></div>
+<script>
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+$("#year").textContent=new Date().getFullYear();
+const mobileToggle=$("#mobileToggle"),nav=$("#navlinks");
+mobileToggle.addEventListener("click",()=>{const open=mobileToggle.getAttribute("aria-expanded")!=="true";mobileToggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);mobileToggle.textContent=open?"×":"☰";});
+$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mobileToggle.setAttribute("aria-expanded","false");mobileToggle.textContent="☰";}));
+$$(".category").forEach(btn=>btn.addEventListener("click",()=>{$$(".category").forEach(x=>x.classList.remove("active"));btn.classList.add("active");const f=btn.dataset.filter;$$(".food-card").forEach(card=>card.hidden=f!=="all"&&card.dataset.category!==f);}));
+const modal=$("#imageModal"),modalImage=$("#modalImage");
+function showImage(img){modalImage.src=img.src;modalImage.alt=img.alt;modal.classList.add("open");}
+$$(".food-card img,.gallery-grid img").forEach(img=>img.addEventListener("click",()=>showImage(img)));
+$$(".gallery-grid button").forEach(b=>b.addEventListener("click",()=>showImage($("img",b))));
+function closeModal(){modal.classList.remove("open");modalImage.src="";}
+$("#modalClose").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+let bookingType="Tavolo normale";
+$$(".booking-type").forEach(btn=>btn.addEventListener("click",()=>{$$(".booking-type").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");bookingType=btn.dataset.type;$("#bookingTitle").textContent=bookingType;}));
+$("#bookingRequest").addEventListener("click",()=>{const name=$("#guestName").value.trim(),date=$("#guestDate").value,count=$("#guestCount").value;if(!name||!date||!count){$("#statusMessage").textContent="Compila nome, data e numero di persone prima di inviare la richiesta.";return;}$("#statusMessage").textContent="Richiesta preparata. Per inviarla serve configurare il numero WhatsApp ufficiale del ristorante.";});
+$("#checkCode").addEventListener("click",()=>{const code=$("#bookingCode").value.trim();$("#statusMessage").textContent=code?"Il controllo del codice sarà disponibile quando il sistema prenotazioni sarà collegato all'Admin.":"Inserisci il codice di prenotazione ricevuto.";});
+</script>
 </body>
 </html>
