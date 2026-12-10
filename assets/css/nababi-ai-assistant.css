@@ -40,3 +40,7 @@
 .nababi-ai-message.is-user .nababi-ai-bubble{background:linear-gradient(120deg,#eac16e,#c9913e);color:#1a1207;border-bottom-right-radius:3px}
 .nababi-ai-replay{grid-column:3;grid-row:1;width:28px;height:28px;padding:0;border:1px solid #7e633b;border-radius:50%;background:#101817;color:#f5d38d;font-size:13px;cursor:pointer}
 .nababi-ai-replay:focus-visible,.nababi-ai-form button:focus-visible{outline:2px solid #f5d38d;outline-offset:2px}
+
+/* Familiar profile icon in the floating assistant launcher */
+.nababi-ai-launcher{gap:2px}
+.nababi-ai-launcher-icon{width:27px;height:27px;display:block}
