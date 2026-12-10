@@ -3,155 +3,251 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07172d">
-  <meta name="description" content="Nababi Ristorante">
-  <title>NABABI RISTORANTE</title>
+  <meta name="theme-color" content="#08172c">
+  <meta name="description" content="Nababi Ristorante a Roma. Un incontro di sapori, cultura e ospitalità.">
+  <title>Nababi Ristorante | Roma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --navy: #07172d;
-      --navy-light: #102747;
-      --gold: #d7b36a;
-      --gold-soft: rgba(215,179,106,.42);
-      --ivory: #f4eddf;
-      --burgundy: #702b38;
+      --navy: #08172c;
+      --navy-2: #102742;
+      --gold: #d7b56d;
+      --gold-light: #ead7a8;
+      --ivory: #f5f0e6;
+      --burgundy: #702b3b;
+      --ink: #172235;
+      --muted: #b9b6ad;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    body {
-      min-height: 100svh;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(35,65,101,.48) 0%, rgba(12,32,58,.28) 34%, transparent 68%),
-        radial-gradient(ellipse at 12% 100%, rgba(112,43,56,.20), transparent 38%),
-        linear-gradient(135deg, #061326 0%, var(--navy) 48%, #0b1d35 100%);
-      color: var(--ivory);
-      display: grid;
-      place-items: center;
-      isolation: isolate;
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topline {
+      min-height: 34px; padding: 8px 5.5vw; display: flex; justify-content: space-between;
+      align-items: center; gap: 18px; background: #061225; color: #d9c99f;
+      font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
+    .topline-right { color: #b8b2a5; }
+    .site-header {
+      position: relative; z-index: 5; min-height: 94px; padding: 0 5.5vw;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      background: var(--navy); color: var(--ivory); border-bottom: 1px solid rgba(215,181,109,.22);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--gold);
+      color: var(--gold); font: 600 25px var(--serif); transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1; }
+    .brand-copy strong { font: 600 24px var(--serif); letter-spacing: .14em; }
+    .brand-copy small { margin-top: 6px; color: var(--gold); font-size: 8px; letter-spacing: .28em; }
+    .site-nav { display: flex; align-items: center; justify-content: center; gap: clamp(17px, 2.4vw, 36px); }
+    .site-nav a {
+      color: #e6e0d4; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--gold-light); }
+    .header-action {
+      min-height: 43px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 21px; border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 9px; letter-spacing: .17em; text-transform: uppercase; white-space: nowrap;
+      transition: background .2s ease, color .2s ease;
+    }
+    .header-action:hover { background: var(--gold); color: var(--navy); }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 10px; border: 1px solid rgba(215,181,109,.5);
+      background: transparent; color: var(--ivory); cursor: pointer;
+    }
+    .menu-toggle span { display: block; height: 1px; margin: 6px 0; background: var(--gold); transition: transform .2s ease; }
+    .hero {
+      min-height: min(760px, calc(100svh - 128px)); position: relative; isolation: isolate;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .92fr);
+      overflow: hidden; background: var(--navy);
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; inset: 0 38% 0 0;
+      background: radial-gradient(ellipse at 30% 45%, rgba(32,61,91,.62), transparent 62%),
+                  linear-gradient(90deg, #08172c 0%, rgba(8,23,44,.96) 68%, rgba(8,23,44,.25) 100%);
+    }
+    .hero-copy {
+      position: relative; z-index: 2; align-self: center; padding: 82px 5vw 100px 9vw;
+      color: var(--ivory);
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 13px; margin: 0 0 27px;
+      color: var(--gold); font-size: 9px; letter-spacing: .25em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    h1 {
+      max-width: 720px; margin: 0; color: var(--ivory); font: 500 clamp(62px, 7.4vw, 112px)/.86 var(--serif);
+      letter-spacing: -.025em;
+    }
+    h1 span { display: block; margin-top: 13px; color: var(--gold-light); font-style: italic; font-weight: 400; }
+    .hero-description {
+      max-width: 430px; margin: 30px 0 0; color: #c9c7c0;
+      font-size: 13px; line-height: 1.95; letter-spacing: .015em;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 36px; }
+    .button-primary, .button-secondary {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 25px; font-size: 9px; letter-spacing: .17em; text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button-primary { background: var(--gold); color: #171d28; border: 1px solid var(--gold); }
+    .button-secondary { border: 1px solid rgba(245,240,230,.5); color: var(--ivory); }
+    .button-primary:hover, .button-secondary:hover { transform: translateY(-2px); }
+    .button-primary:hover { background: var(--gold-light); }
+    .button-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-note {
+      display: flex; align-items: center; gap: 12px; margin-top: 52px;
+      color: #aaa99f; font-size: 8px; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .hero-note::before { content: ""; width: 26px; height: 1px; background: var(--burgundy); }
+    .hero-visual { position: relative; min-height: 560px; overflow: hidden; }
+    .hero-visual::before {
+      content: ""; position: absolute; z-index: 1; inset: 0;
+      background: linear-gradient(90deg, rgba(8,23,44,.5), transparent 35%),
+                  linear-gradient(0deg, rgba(8,23,44,.55), transparent 45%);
       pointer-events: none;
-      opacity: .15;
-      background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px);
-      mix-blend-mode: soft-light;
-      z-index: -1;
     }
-    .stage {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: min(100% - 34px, 1500px);
-      min-height: min(100svh - 34px, 940px);
-      padding: clamp(32px, 8vw, 110px) 20px;
-      border: 1px solid var(--gold-soft);
-      outline: 1px solid rgba(215,179,106,.13);
-      outline-offset: 7px;
-      text-align: center;
+    .hero-visual img {
+      width: 100%; height: 100%; min-height: 560px; display: block; object-fit: cover;
+      object-position: center; filter: saturate(.82) contrast(1.04);
     }
-    .stage::before, .stage::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      width: min(38vw, 390px);
-      height: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: .8;
+    .visual-frame { position: absolute; z-index: 2; inset: 22px; border: 1px solid rgba(234,215,168,.62); pointer-events: none; }
+    .visual-caption {
+      position: absolute; z-index: 3; right: 9%; bottom: 9%; max-width: 250px;
+      padding: 18px 22px; background: rgba(8,23,44,.84); border-left: 2px solid var(--gold);
+      color: var(--ivory); backdrop-filter: blur(8px);
     }
-    .stage::before { top: clamp(34px, 8vh, 78px); }
-    .stage::after { bottom: clamp(34px, 8vh, 78px); }
-    .corner {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-color: var(--gold);
-      opacity: .8;
+    .visual-caption small { display: block; color: var(--gold); font-size: 8px; letter-spacing: .22em; }
+    .visual-caption strong { display: block; margin-top: 7px; font: 500 26px/1.05 var(--serif); }
+    .hero-seal {
+      position: absolute; z-index: 3; left: -39px; top: 50%; width: 78px; height: 78px;
+      display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%;
+      background: var(--navy); color: var(--gold); font: 500 28px var(--serif);
+      transform: translateY(-50%);
     }
-    .corner.tl { top: 13px; left: 13px; border-top: 1px solid; border-left: 1px solid; }
-    .corner.tr { top: 13px; right: 13px; border-top: 1px solid; border-right: 1px solid; }
-    .corner.bl { bottom: 13px; left: 13px; border-bottom: 1px solid; border-left: 1px solid; }
-    .corner.br { bottom: 13px; right: 13px; border-bottom: 1px solid; border-right: 1px solid; }
-    .wordmark {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(1px, .7vw, 10px);
-      transform: translateY(-1.5%);
+    .hero-bottom {
+      position: absolute; z-index: 3; left: 5.5vw; right: 5.5vw; bottom: 22px;
+      display: flex; justify-content: space-between; gap: 18px; color: rgba(230,224,212,.56);
+      font-size: 8px; letter-spacing: .19em; text-transform: uppercase; pointer-events: none;
     }
-    .name-main {
-      display: block;
-      color: var(--ivory);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(4.2rem, 13.5vw, 12.5rem);
-      font-weight: 500;
-      letter-spacing: .105em;
-      line-height: .78;
-      padding-left: .105em;
-      text-shadow: 0 8px 34px rgba(0,0,0,.24);
+    @media (max-width: 1050px) {
+      .site-header { padding-inline: 4vw; }
+      .site-nav { gap: 14px; }
+      .site-nav a { font-size: 9px; }
+      .header-action { padding-inline: 14px; }
+      .hero-copy { padding-left: 6vw; }
     }
-    .name-sub {
-      display: block;
-      color: var(--gold);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.05rem, 3.2vw, 2.8rem);
-      font-weight: 500;
-      letter-spacing: .48em;
-      line-height: 1;
-      padding-left: .48em;
-      margin-top: clamp(18px, 3vw, 34px);
-    }
-    .ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: min(52vw, 300px);
-      margin-top: clamp(28px, 5vw, 54px);
-      color: var(--gold);
-    }
-    .ornament::before, .ornament::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-    .ornament::after { transform: scaleX(-1); }
-    .ornament span {
-      width: 7px;
-      height: 7px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
+    @media (max-width: 820px) {
+      .topline { padding-inline: 5vw; }
+      .site-header { min-height: 78px; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .header-action { display: none; }
+      .site-nav {
+        position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch;
+        flex-direction: column; gap: 0; padding: 8px 5vw 20px; background: #091a31;
+        border-top: 1px solid rgba(215,181,109,.2); box-shadow: 0 18px 28px rgba(0,0,0,.2);
+      }
+      .site-nav.is-open { display: flex; }
+      .site-nav a { padding: 15px 0; border-bottom: 1px solid rgba(245,240,230,.08); font-size: 10px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero::before { inset: 0; background: linear-gradient(90deg, rgba(8,23,44,.97), rgba(8,23,44,.78)); }
+      .hero-copy { padding: 78px 8vw 70px; }
+      .hero-visual { position: absolute; inset: 0; min-height: 100%; opacity: .31; }
+      .hero-visual img { min-height: 100%; height: 100%; }
+      .visual-frame, .visual-caption, .hero-seal { display: none; }
+      .hero-bottom { bottom: 18px; }
     }
     @media (max-width: 520px) {
-      .stage { width: calc(100% - 24px); min-height: calc(100svh - 24px); padding-inline: 12px; }
-      .corner { width: 22px; height: 22px; }
-      .name-main { letter-spacing: .075em; padding-left: .075em; }
-      .name-sub { letter-spacing: .34em; padding-left: .34em; }
+      .topline { font-size: 7px; letter-spacing: .13em; }
+      .topline-right { display: none; }
+      .brand-mark { width: 37px; height: 37px; font-size: 22px; }
+      .brand-copy strong { font-size: 21px; }
+      .hero-copy { padding: 70px 7vw 82px; }
+      .eyebrow { font-size: 8px; letter-spacing: .17em; }
+      h1 { font-size: clamp(58px, 16vw, 82px); }
+      .hero-description { font-size: 12px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button-primary, .button-secondary { width: 100%; }
+      .hero-note { margin-top: 36px; font-size: 7px; }
+      .hero-bottom { font-size: 7px; letter-spacing: .1em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="stage" aria-label="Nababi Ristorante">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
-    <div class="wordmark">
-      <span class="name-main">NABABI</span>
-      <span class="name-sub">RISTORANTE</span>
-      <span class="ornament" aria-hidden="true"><span></span></span>
-    </div>
+  <div class="topline">
+    <span>ROMA · ITALIA</span>
+    <span class="topline-right">OSPITALITÀ, CULTURA E SAPORI</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Nababi Ristorante, homepage">
+      <span class="brand-mark" aria-hidden="true"><span>N</span></span>
+      <span class="brand-copy"><strong>NABABI</strong><small>RISTORANTE · ROMA</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Navigazione principale">
+      <a href="#storia">La nostra storia</a>
+      <a href="#menu">Il menu</a>
+      <a href="#esperienza">L'esperienza</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <a class="header-action" href="#prenota">Prenota un tavolo <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Una nuova esperienza a Roma</p>
+        <h1 id="heroTitle">Il piacere di<br><span>incontrarsi.</span></h1>
+        <p class="hero-description">Un luogo in cui culture, sapori e persone si incontrano. Benvenuti da Nababi Ristorante.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#menu">Scopri il menu <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href="#prenota">Prenota la tua esperienza</a>
+        </div>
+        <p class="hero-note">Nababi Ristorante · Roma</p>
+      </div>
+      <div class="hero-visual" aria-label="Atmosfera gastronomica">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=88" alt="Piatto preparato con ingredienti freschi e colori vivaci" fetchpriority="high">
+        <span class="visual-frame" aria-hidden="true"></span>
+        <div class="visual-caption"><small>IL MONDO NABABI</small><strong>Il gusto dell'incontro</strong></div>
+        <span class="hero-seal" aria-hidden="true">N</span>
+      </div>
+      <div class="hero-bottom"><span>Eleganza · Accoglienza · Condivisione</span><span>Benvenuti</span></div>
+    </section>
   </main>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("siteNav");
+      if (!toggle || !nav) return;
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+        nav.classList.toggle("is-open", open);
+      });
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Apri il menu");
+        nav.classList.remove("is-open");
+      }));
+    })();
+  </script>
 </body>
 </html>
