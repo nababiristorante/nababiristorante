@@ -17,3 +17,13 @@
 .nababi-ai-form #nababiAiMic{width:42px;height:40px;padding:0;background:#111918;color:#f5d38d;font-size:18px}.nababi-ai-form #nababiAiMic.is-listening{background:#762d2d;border-color:#d65c5c;color:white}
 .nababi-ai-note{margin:0;padding:0 12px 10px;color:#8f8778;font-size:9px;text-align:center;background:#05090a}
 @media(max-width:520px){#nababiAiRoot{right:12px;bottom:12px}.nababi-ai-launcher{width:58px;height:58px}.nababi-ai-panel{height:min(620px,calc(100dvh - 84px));width:calc(100vw - 24px)}}
+
+/* Admin knowledge manager */
+.nababi-ai-knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nababi-ai-knowledge-grid .field{display:grid;gap:7px;min-width:0}
+.nababi-ai-knowledge-grid input,.nababi-ai-knowledge-grid textarea{width:100%;min-width:0;background:#0b1712;border:1px solid #53634e;border-radius:8px;color:#f5e8c9;padding:11px;font:inherit}
+.nababi-ai-knowledge-list{display:grid;gap:10px}
+.nababi-ai-knowledge-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px;border:1px solid #776038;border-radius:10px;background:#0b1712}
+.nababi-ai-knowledge-row>div{min-width:0}.nababi-ai-knowledge-row strong,.nababi-ai-knowledge-row small{display:block}.nababi-ai-knowledge-row strong{color:#f5d48e}.nababi-ai-knowledge-row small{color:#b9ad98;margin-top:4px;overflow-wrap:anywhere}.nababi-ai-knowledge-row p{color:#eee2cb;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.nababi-ai-head select{background:#101816;border:1px solid #806137;border-radius:6px;color:#f4d18b;padding:6px;font-size:11px}
+@media(max-width:620px){.nababi-ai-knowledge-grid{grid-template-columns:1fr}.nababi-ai-knowledge-row{display:block}.nababi-ai-knowledge-row button{margin-top:8px}}
