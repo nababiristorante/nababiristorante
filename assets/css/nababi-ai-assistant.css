@@ -27,3 +27,16 @@
 .nababi-ai-knowledge-row>div{min-width:0}.nababi-ai-knowledge-row strong,.nababi-ai-knowledge-row small{display:block}.nababi-ai-knowledge-row strong{color:#f5d48e}.nababi-ai-knowledge-row small{color:#b9ad98;margin-top:4px;overflow-wrap:anywhere}.nababi-ai-knowledge-row p{color:#eee2cb;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 .nababi-ai-head select{background:#101816;border:1px solid #806137;border-radius:6px;color:#f4d18b;padding:6px;font-size:11px}
 @media(max-width:620px){.nababi-ai-knowledge-grid{grid-template-columns:1fr}.nababi-ai-knowledge-row{display:block}.nababi-ai-knowledge-row button{margin-top:8px}}
+
+/* Accessible human-style chat avatars and per-message voice playback */
+.nababi-ai-message{display:grid;grid-template-columns:30px minmax(0,1fr) 28px;align-items:start;gap:7px;max-width:96%;padding:0;background:transparent;border:0}
+.nababi-ai-message.is-user{grid-template-columns:28px minmax(0,1fr);align-self:flex-end}
+.nababi-ai-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#f1ce88;background:#17201b;border:1px solid #8e6c39}
+.nababi-ai-avatar svg{width:17px;height:17px}
+.nababi-ai-message.is-user .nababi-ai-avatar{grid-column:1;grid-row:1;color:#24190b;background:#e8c27b;border-color:#c99543}
+.nababi-ai-message.is-user .nababi-ai-bubble{grid-column:2;grid-row:1}
+.nababi-ai-bubble{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.55}
+.nababi-ai-message.is-assistant .nababi-ai-bubble{grid-column:2;grid-row:1;border:1px solid #66502d;background:#101817;color:#f3e5c7;border-bottom-left-radius:3px}
+.nababi-ai-message.is-user .nababi-ai-bubble{background:linear-gradient(120deg,#eac16e,#c9913e);color:#1a1207;border-bottom-right-radius:3px}
+.nababi-ai-replay{grid-column:3;grid-row:1;width:28px;height:28px;padding:0;border:1px solid #7e633b;border-radius:50%;background:#101817;color:#f5d38d;font-size:13px;cursor:pointer}
+.nababi-ai-replay:focus-visible,.nababi-ai-form button:focus-visible{outline:2px solid #f5d38d;outline-offset:2px}
