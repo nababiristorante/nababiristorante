@@ -539,6 +539,7 @@ async function saveAssistantKnowledge(e){
  assistantKnowledgeRows=nextRows;
  await recordStaffActivity('Updated','NABABI AI Bengali knowledge added');
  await render('assistant');
+ const translationStatus=$('#assistantKnowledgeStatus');if(translationStatus)translationStatus.textContent=answer_it&&answer_en?'বাংলা, ইতালিয়ান ও ইংরেজি উত্তর সংরক্ষিত হয়েছে।': 'বাংলা উত্তর সংরক্ষিত হয়েছে; ফ্রি অনুবাদ সার্ভার বা দৈনিক সীমার কারণে কিছু অনুবাদ হয়নি। পরে পুরোনো উত্তর অনুবাদ করুন।';
 }
 async function deleteAssistantKnowledge(index){
  if(role!=='admin')throw new Error('Admin only.');
