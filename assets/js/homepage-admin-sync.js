@@ -71,7 +71,8 @@ try{
 if(date&&time){const r=await db.rpc('nababi_available_floor_tables',{p_date:date,p_time:time});if(r.error)throw r.error;rows=(Array.isArray(r.data)?r.data:[]).filter(x=>roomOrder.includes(x.room_name));}
 else{const r=await db.from('booking_floor_tables').select('id,table_code,room_name,seats,is_active,image_url').eq('is_active',true).order('display_order');if(r.error)throw r.error;rows=(Array.isArray(r.data)?r.data:[]).filter(x=>roomOrder.includes(x.room_name)).map(x=>({...x,is_available:false}));}
 }catch(e){console.warn('Floor table availability:',e);if(status)status.textContent=lang()==='bn'?'টেবিলের তথ্য পাওয়া যাচ্ছে না।':'Table layout could not be loaded. Please try again.';return}
-const photoRows=await db.from('booking_floor_tables').select('table_code,image_url').eq('is_active',true);if(photoRows.error)throw photoRows.error;const photoMap=new Map((photoRows.data||[]).map(x=>[x.table_code,x.image_url]));rows=rows.map(x=>({...x,image_url:photoMap.get(x.table_code)||x.image_url||null}));\nconst codeOrder=['SP-01','SP-02','SP-03','SP-04','SP-05','SP-06','SF-16','SF-01','SF-02'];
+const photoRows=await db.from('booking_floor_tables').select('table_code,image_url').eq('is_active',true);if(photoRows.error)throw photoRows.error;const photoMap=new Map((photoRows.data||[]).map(x=>[x.table_code,x.image_url]));rows=rows.map(x=>({...x,image_url:photoMap.get(x.table_code)||x.image_url||null}));
+const codeOrder=['SP-01','SP-02','SP-03','SP-04','SP-05','SP-06','SF-16','SF-01','SF-02'];
 rows.sort((a,b)=>codeOrder.indexOf(a.table_code)-codeOrder.indexOf(b.table_code));
 const selected=select.value;
 const eligible=rows.filter(x=>codeOrder.includes(x.table_code));
