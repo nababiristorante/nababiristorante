@@ -1,0 +1,19 @@
+#nababiAiRoot{position:fixed;right:22px;bottom:22px;z-index:90;font-family:"DM Sans",Arial,sans-serif;color:#f7e9c9}
+.nababi-ai-launcher{width:66px;height:66px;border-radius:50%;border:1px solid #e7b85b;background:linear-gradient(145deg,#17130d,#05090a);color:#ffd987;box-shadow:0 8px 30px #000b,0 0 22px #dca64233;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.nababi-ai-launcher span{font-size:27px;line-height:1}.nababi-ai-launcher b{font-size:10px;letter-spacing:2px}.nababi-ai-panel{width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #a87b38;border-radius:15px;background:#070c0d;box-shadow:0 18px 60px #000c}
+.nababi-ai-panel[hidden],.nababi-ai-launcher[hidden]{display:none}
+.nababi-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:linear-gradient(120deg,#17130d,#08100f);border-bottom:1px solid #8e682f}
+.nababi-ai-head small,.nababi-ai-head strong{display:block}.nababi-ai-head small{font-size:9px;letter-spacing:2px;color:#d9ad5b}.nababi-ai-head strong{font:600 22px "Cormorant Garamond",Georgia,serif;color:#ffdc91;margin-top:3px}
+.nababi-ai-head button{width:34px;height:34px;border:1px solid #9a6b2b;border-radius:50%;background:#090e0f;color:#f4d18b;font-size:23px}
+.nababi-ai-chat{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.nababi-ai-message{max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.55}
+.nababi-ai-message.is-assistant{align-self:flex-start;border:1px solid #66502d;background:#101817;color:#f3e5c7;border-bottom-left-radius:3px}
+.nababi-ai-message.is-user{align-self:flex-end;background:linear-gradient(120deg,#eac16e,#c9913e);color:#1a1207;border-bottom-right-radius:3px}
+.nababi-ai-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;color:#b9ad98;font-size:10px;border-top:1px solid #49371f}
+.nababi-ai-tools label{display:flex;align-items:center;gap:6px}.nababi-ai-tools input{accent-color:#d6a64f}.nababi-ai-tools span{overflow:hidden;text-overflow:ellipsis}
+.nababi-ai-form{display:flex;align-items:center;gap:7px;padding:10px;border-top:1px solid #76572f;background:#05090a}
+.nababi-ai-form input{flex:1;min-width:0;background:#111a1b;border:1px solid #6c5735;border-radius:7px;padding:11px 10px;color:#fff0d2;font-size:13px;outline:none}
+.nababi-ai-form input:focus{border-color:#e7b85b}.nababi-ai-form button{border:1px solid #c29449;border-radius:7px;background:#d9ab5d;color:#1b1308;padding:10px 12px;font-weight:700;font-size:12px;white-space:nowrap}
+.nababi-ai-form #nababiAiMic{width:42px;height:40px;padding:0;background:#111918;color:#f5d38d;font-size:18px}.nababi-ai-form #nababiAiMic.is-listening{background:#762d2d;border-color:#d65c5c;color:white}
+.nababi-ai-note{margin:0;padding:0 12px 10px;color:#8f8778;font-size:9px;text-align:center;background:#05090a}
+@media(max-width:520px){#nababiAiRoot{right:12px;bottom:12px}.nababi-ai-launcher{width:58px;height:58px}.nababi-ai-panel{height:min(620px,calc(100dvh - 84px));width:calc(100vw - 24px)}}
