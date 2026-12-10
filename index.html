@@ -135,5 +135,5 @@ const modal=$("#modal"),modalImg=$("#modalImg");$$(".food img,.video-frame img,.
 document.addEventListener('click',e=>{const img=e.target.closest('.live-dish-card img,.admin-home-gallery img,#gallery .food img');if(img){modalImg.src=img.src;modalImg.alt=img.alt||'';modal.classList.add('open');}const galleryLink=e.target.closest('.admin-home-gallery a');if(galleryLink){e.preventDefault();const image=galleryLink.querySelector('img');if(image){modalImg.src=image.src;modalImg.alt=image.alt||'';modal.classList.add('open');}}});
 document.querySelector('.news-dismiss')?.addEventListener('click',()=>{const n=document.querySelector('.breaking-news');if(n)n.hidden=true;});
 </script>
-<script defer src="assets/js/homepage-admin-sync.js?v=20261210-functional-home"></script>
+<script defer src="assets/js/homepage-admin-sync.js?v=20261210-table-photo-manager"></script>
 </body></html>
