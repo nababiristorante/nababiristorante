@@ -484,7 +484,7 @@ async function saveHomepageBackground(e){
 
 function makeAssistantKeywords(question,answer){
  const source=String(question||'')+' '+String(answer||'');
- const normalized=source.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N}\\s]/gu,' ').replace(/\\s+/g,' ').trim();
+ const normalized=source.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
  const stop=new Set('আমি আমরা আপনি আপনার আমাদের আপনাদের কি কী কেন কিভাবে কীভাবে কখন কোথায় কোথায় কোথা থেকে কত কেমন এবং অথবা কিন্তু হলে হবে আছে ছিল থাকে জন্য থেকে দিয়ে দিয়ে করা করতে করে হয় হয় হবে এই সেই একটি এক আর তো যে না খুব অনেক সব প্রতিদিন'.split(' '));
  const words=normalized.split(' ').filter(w=>w.length>1&&!stop.has(w));
  const result=[];
@@ -664,7 +664,7 @@ function exportStaffScheduleCsv(){
  const headers=['স্টাফের নাম','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার','রবিবার'];
  const byKey=new Map(staffScheduleRows.map(x=>[String(x.staff_id)+'|'+x.work_date,x]));
  const lines=[headers,...staffScheduleStaff.map(person=>[person.full_name,...dates.map(date=>{const x=byKey.get(String(person.id)+'|'+date);return x?(scheduleStatusLabel(x.day_status)+(x.start_time||x.end_time?' '+(x.start_time||'—')+'–'+(x.end_time||'—') :'')):'ডিউটি'})])].map(row=>row.map(scheduleCsvCell).join(','));
- const blob=new Blob(['\\uFEFF'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const blob=new Blob(['\uFEFF'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='nababi-weekly-staff-schedule-'+start+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 function printStaffSchedule(){
