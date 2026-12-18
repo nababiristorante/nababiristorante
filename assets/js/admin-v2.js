@@ -602,6 +602,49 @@ async function finishAuthenticatedLogin(u){await authorize(u);showApp();return t
 
 
 
+async function publicMenuPage(){
+ const [itemsResult,categoriesResult]=await Promise.all([
+  db.from('menu_items').select('*').order('category').order('name').limit(300),
+  db.from('categories').select('*').order('name')
+ ]);
+ if(itemsResult.error)throw itemsResult.error;
+ if(categoriesResult.error)throw categoriesResult.error;
+ const categoryNames=new Map((categoriesResult.data||[]).map(x=>[String(x.name),lang==='bn'?(x.name_bn||x.name):lang==='en'?(x.name_en||x.name): (x.name_it||x.name)]));
+ const items=(itemsResult.data||[]).filter(x=>x.is_available!==false);
+ const title=x=>lang==='bn'?(x.name_bn||x.name):lang==='en'?(x.name_en||x.name):(x.name_it||x.name);
+ const description=x=>lang==='bn'?(x.description_bn||x.description||''):lang==='en'?(x.description_en||x.description||''):(x.description_it||x.description||'');
+ const groups=new Map();
+ items.forEach(item=>{const key=String(item.category||'Other');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item)});
+ return '<section class="panel"><p class="eyebrow">NABABI RISTORANTE</p><h2>Public menu preview</h2><p class="help">এখানে ওয়েবসাইটের প্রকাশিত মেনুর প্রিভিউ দেখানো হচ্ছে। খাবার যোগ বা সম্পাদনা করতে Menu Manager ব্যবহার করুন।</p><div class="stats">'+stat('Published dishes',items.length)+stat('Categories',groups.size)+'</div></section>'+
+ (groups.size?[...groups.entries()].map(([key,rows])=>'<section class="panel"><h2>'+esc(categoryNames.get(key)||key)+'</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Dish</th><th>Description</th><th>Price</th><th>Image</th></tr></thead><tbody>'+rows.map(item=>'<tr><td>'+esc(title(item))+'</td><td>'+esc(description(item))+'</td><td>€'+esc(item.price)+'</td><td>'+(item.image_url?'<img class="crud-image-preview" src="'+esc(item.image_url)+'" alt="'+esc(title(item))+'" loading="lazy">':'—')+'</td></tr>').join('')+'</tbody></table></div></section>').join(''):'<section class="panel"><p class="empty">এখনো কোনো প্রকাশিত খাবার নেই। Menu Manager থেকে খাবার যোগ করুন।</p></section>');
+}
+async function staffPerformancePage(){
+ const [{data:logs,error:logError},{data:staff,error:staffError}]=await Promise.all([
+  db.from('staff_activity_logs').select('*').limit(1000),
+  db.from('staff').select('id,auth_user_id,full_name,photo_url,is_active').order('full_name')
+ ]);
+ if(logError)throw logError;if(staffError)throw staffError;
+ const people=staff||[],byId=new Map(people.map(p=>[String(p.id),p])),byAuth=new Map(people.filter(p=>p.auth_user_id).map(p=>[String(p.auth_user_id),p]));
+ const totals=new Map();
+ (logs||[]).forEach(row=>{
+  const person=byId.get(String(row.staff_id||''))||byAuth.get(String(row.auth_user_id||row.user_id||''));
+  const name=person?.full_name||String(row.staff_name||row.full_name||row.actor_name||'Staff');
+  const key=person?String(person.id):name;
+  const item=totals.get(key)||{name,count:0,last:''};item.count++;
+  const stamp=String(row.created_at||row.performed_at||row.timestamp||'');
+  if(stamp&&(!item.last||new Date(stamp)>new Date(item.last)))item.last=stamp;
+  totals.set(key,item);
+ });
+ const ranked=[...totals.values()].sort((a,b)=>b.count-a.count);
+ return '<section class="panel"><h2>Staff Performance</h2><p class="help">স্টাফের লগ করা কাজের সংখ্যা ও সর্বশেষ কার্যক্রমের ভিত্তিতে সারাংশ।</p><div class="stats">'+stat('Staff with activity',ranked.length)+stat('Recorded actions',(logs||[]).length)+stat('Active staff',people.filter(x=>x.is_active===true).length)+'</div></section>'+
+ '<section class="panel"><h2>Activity summary</h2>'+(ranked.length?'<div class="table-wrap"><table class="data-table"><thead><tr><th>Staff</th><th>Recorded actions</th><th>Last activity</th></tr></thead><tbody>'+ranked.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+x.count+'</td><td>'+esc(x.last?new Date(x.last).toLocaleString():'—')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">এখনো কোনো স্টাফ কার্যক্রম রেকর্ড হয়নি।</p>')+'</section>';
+}
+async function reportsPage(){
+ if(role!=='admin')throw new Error('Admin only.');
+ const metrics=[['Bookings','bookings'],['Customers','customers'],['Menu items','menu_items'],['Coupons','coupons'],['Reviews','reviews'],['Staff attendance','staff_attendance'],['Website visits','website_analytics'],['Gallery images','gallery_items']];
+ const values=await Promise.all(metrics.map(async ([label,table])=>({label,value:await count(table)})));
+ return '<section class="panel"><p class="eyebrow">NABABI RISTORANTE</p><h2>Reports overview</h2><p class="help">সিস্টেমে থাকা বিভিন্ন মডিউলের বর্তমান রেকর্ডের সারাংশ। কোনো টেবিলের অনুমতি বা সংযোগ না থাকলে তার মান — দেখানো হবে।</p><div class="stats">'+values.map(x=>stat(esc(x.label),esc(x.value))).join('')+'</div></section>';
+}
 async function render(id){if(!can(id))return;closeMobileNav();current=id;buildNav();$('#pageTitle').textContent=t(labels[id]||id);$('#content').innerHTML='<div class="empty">'+t('loading')+'</div>';try{let html;
 switch(id){
  case 'dashboard':html=await dashboard();break;
@@ -610,6 +653,7 @@ switch(id){
  case 'secret':html=await secretPage();break;
  case 'discount':html=await discountPage();break;
  case 'menu_manager':html=await menuPage();break;
+ case 'menu_public':html=await publicMenuPage();break;
  case 'qr_menu_images':html=qrMenuPage();break;
  case 'categories':html=await categoriesPage();break;
  case 'bookings':html=await bookingsPageV2();break;
@@ -622,8 +666,8 @@ switch(id){
  case 'hours':html=await hoursPage();break;
  case 'logo':html=await logoManagementPage();break;
  case 'settings':html=(await websiteSettingsPage())+(await homepageBackgroundPage());break;
- case 'performance':html=await dashboard();break;
- case 'reports':html=await attendancePage();break;
+ case 'performance':html=await staffPerformancePage();break;
+ case 'reports':html=await reportsPage();break;
  default:html=crudConfigs[id]?await crudPage(id):'<section class="panel"><h2>'+esc(t(labels[id]||id))+'</h2><p class="help">এই মডিউলের পেজ এখনো কনফিগার করা হয়নি।</p></section>';
 }
 if(typeof html!=='string'||!html.trim())throw new Error('এই মডিউলের কনটেন্ট তৈরি করা যায়নি।');
