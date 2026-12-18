@@ -517,10 +517,17 @@ async function websiteSettingsPage(){
 async function toggleWebsiteVisibility(button){
  if(role!=='admin')throw new Error('Admin only.');
  const next=button.dataset.maintenance!=='true';button.disabled=true;
- const r=await db.from('site_settings').upsert({setting_key:'website_maintenance_mode',setting_value:String(next)},{onConflict:'setting_key'});
- if(r.error)throw r.error;
- await recordStaffActivity('Updated','Website visibility: '+(next?'maintenance':'public'));
- await render('settings');
+ try{
+  const r=await db.from('site_settings').upsert({setting_key:'website_maintenance_mode',setting_value:String(next)},{onConflict:'setting_key'}).select('setting_key,setting_value').maybeSingle();
+  if(r.error)throw r.error;
+  if(!r.data||r.data.setting_value!==String(next))throw new Error('ওয়েবসাইটের অবস্থা সংরক্ষণ নিশ্চিত করা যায়নি। Supabase permission ও site_settings পরীক্ষা করুন।');
+  await recordStaffActivity('Updated','Website visibility: '+(next?'maintenance':'public'));
+  await render('settings');
+ }catch(error){
+  const status=$('#websiteVisibilityStatus');
+  if(status)status.textContent='পরিবর্তন সংরক্ষণ হয়নি: '+(error?.message||String(error));
+  throw error;
+ }finally{if(button.isConnected)button.disabled=false}
 }
 let staffScheduleRows=[],staffScheduleMonth=null,staffScheduleWeekStart=null,staffScheduleStaff=[];
 function scheduleWeekStartValue(){
