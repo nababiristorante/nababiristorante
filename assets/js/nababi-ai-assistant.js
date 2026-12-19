@@ -149,7 +149,7 @@ async function startRecorderVoice(){
   return;
  }
  if(!voiceConsent){
-  const notice=lang==='bn'?'ভয়েস বুঝতে আপনার রেকর্ডিং নিরাপদ সংযোগে Google Gemini-তে পাঠিয়ে লেখায় রূপান্তর করা হবে। এই ওয়েবসাইট অডিও ফাইল হিসেবে সংরক্ষণ করবে না। Google-এর সেবা নীতিমালা প্রযোজ্য। চালিয়ে যাবেন?':lang==='it'?'Per riconoscere la voce, la registrazione sarà inviata tramite connessione sicura a Google Gemini per la trascrizione. Il sito non salva il file audio; si applicano le norme di Google. Vuoi continuare?':'To recognize your voice, the recording will be sent securely to Google Gemini for transcription. This website does not save the audio file; Google's service policies apply. Continue?';
+  const notice=lang==='bn'?'ভয়েস বুঝতে আপনার রেকর্ডিং নিরাপদ সংযোগে Google Gemini-তে পাঠিয়ে লেখায় রূপান্তর করা হবে। এই ওয়েবসাইট অডিও ফাইল হিসেবে সংরক্ষণ করবে না। Google-এর সেবা নীতিমালা প্রযোজ্য। চালিয়ে যাবেন?':lang==='it'?'Per riconoscere la voce, la registrazione sarà inviata tramite connessione sicura a Google Gemini per la trascrizione. Il sito non salva il file audio; si applicano le norme di Google. Vuoi continuare?':'To recognize your voice, the recording will be sent securely to Google Gemini for transcription. This website does not save the audio file; Google’s service policies apply. Continue?';
   if(!window.confirm(notice)){status.textContent='';return;}
   voiceConsent=true;
  }
