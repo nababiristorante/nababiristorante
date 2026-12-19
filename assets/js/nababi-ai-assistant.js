@@ -37,7 +37,7 @@ function pickSpeechVoice(synth,locale){
  })[0];
 }
 function speechChunks(value){
- const sentences=String(value||'').replace(/https?:\\/\\/\\S+/g,'').replace(/\\s+/g,' ').trim().match(/[^.!?。！？]+[.!?。！？]?/g)||[String(value||'')];
+ const sentences=String(value||'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim().match(/[^.!?。！？]+[.!?。！？]?/g)||[String(value||'')];
  const chunks=[];let current='';
  sentences.forEach(sentence=>{
   const part=sentence.trim();if(!part)return;
