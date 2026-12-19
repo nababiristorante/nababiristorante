@@ -5,7 +5,7 @@ const copy={
  it:{title:'Assistente NABABI AI',hello:'Benvenuto! Sono NABABI AI. Chiedimi informazioni su menu, prenotazioni, orari e ristorante.',placeholder:'Scrivi la tua domanda…',send:'Invia',voice:'Parla',stop:'Stop',listening:'Ti ascolto…',thinking:'Cerco le informazioni…',fallback:'Non ho informazioni verificate su questo argomento. Contatta il ristorante: +39 393 3805350 oppure nababiristorante@gmail.com.',menu:'Piatti attualmente disponibili',hours:'Orari del ristorante',booking:'Per prenotare, vai alla sezione Booking, scegli data, ora, numero di ospiti e un tavolo verde disponibile. I tavoli rossi sono occupati. Ogni prenotazione blocca lo stesso tavolo per 90 minuti dall’orario selezionato.',event:'Per compleanni, matrimoni o altri eventi, seleziona Birthday o Event nella sezione Booking e invia la richiesta.',recipe:'La ricetta verificata di questo piatto non è ancora stata aggiunta alla base di conoscenza. Un amministratore può inserirla dal pannello Admin.',contact:'Indirizzo: Via Vespasiano 73/75/77, Roma, Italia. Telefono/WhatsApp: +39 393 3805350. Email: nababiristorante@gmail.com.',noVoice:'Questo browser non supporta l’inserimento vocale. Scrivi la tua domanda.',menuEmpty:'Nessun piatto disponibile trovato nel menu.'},
  en:{title:'NABABI AI Assistant',hello:'Welcome! I am NABABI AI. Ask me about the menu, bookings, opening hours and the restaurant.',placeholder:'Type your question…',send:'Send',voice:'Speak',stop:'Stop',listening:'Listening…',thinking:'Checking information…',fallback:'I do not have verified information about that. Please contact the restaurant: +39 393 3805350 or nababiristorante@gmail.com.',menu:'Currently available menu items',hours:'Restaurant opening hours',booking:'To book, open the Booking section, choose a date, time, party size and a green available table. Red tables are booked. Each booking blocks the same table for 90 minutes from the selected reservation time.',event:'For birthdays, weddings or other events, choose Birthday or Event in the Booking section and send your request.',recipe:'A verified recipe for this dish has not been added to the knowledge base yet. An administrator can add its ingredients and preparation steps in the Admin Panel.',contact:'Address: Via Vespasiano 73/75/77, Rome, Italy. Phone/WhatsApp: +39 393 3805350. Email: nababiristorante@gmail.com.',noVoice:'Voice input is not supported in this browser. Please type your question.',menuEmpty:'No available menu items were found.'}
 };
-let lang='en',db=null,faq=[],dishes=[],socialLinks=[],deliveryLinks=[],recognition=null,chat=null,input=null,status=null,knowledgePromise=null;
+let lang='en',db=null,faq=[],dishes=[],socialLinks=[],deliveryLinks=[],recognition=null,chat=null,input=null,status=null,knowledgePromise=null,voiceConsent=false,voiceRecorder=null,voiceFallbackBusy=false;
 const tr=k=>(copy[lang]||copy.en)[k]||copy.en[k];
 function normalize(s){return String(s||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 function addMessage(text,who){const row=document.createElement('div');row.className='nababi-ai-message '+(who==='user'?'is-user':'is-assistant');const avatar=document.createElement('span');avatar.className='nababi-ai-avatar';avatar.setAttribute('aria-hidden','true');avatar.innerHTML=who==='user'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.2 5.2L20 9l-5.8 1.8L12 16l-2.2-5.2L4 9l5.8-1.8L12 2Z"/><path d="M19 15v2m-1-1h2M5 16v2m-1-1h2"/></svg>';const bubble=document.createElement('div');bubble.className='nababi-ai-bubble';bubble.textContent=text;row.append(avatar,bubble);if(who!=='user'){const replay=document.createElement('button');replay.type='button';replay.className='nababi-ai-replay';replay.textContent='🔊';replay.title=lang==='bn'?'উত্তর শুনুন':lang==='it'?'Ascolta la risposta':'Listen to answer';replay.setAttribute('aria-label',replay.title);replay.onclick=()=>say(bubble.textContent);row.append(replay)}chat.append(row);if(who!=='user')renderQuickLinks(row);chat.scrollTop=chat.scrollHeight;return row}
@@ -99,8 +99,104 @@ async function loadKnowledge(){try{if(!window.supabase||!cfg.SUPABASE_URL||!cfg.
 async function askGenerativeAssistant(message){if(!db)throw new Error('AI service is not initialized');const {data,error}=await db.functions.invoke('nababi-ai-chat',{body:{message:String(message||'').slice(0,1200),language:lang}});if(error)throw error;const answer=String(data?.answer||'').trim();if(!answer)throw new Error('AI returned an empty answer');return answer}
 async function respond(text){addMessage(text,'user');const wait=addMessage(tr('thinking'),'assistant');try{if(knowledgePromise)await knowledgePromise;let answer;try{answer=await askGenerativeAssistant(text)}catch(aiError){console.warn('NABABI generative AI unavailable; using verified local answers',aiError);answer=answerQuestion(text)}const bubble=wait.querySelector('.nababi-ai-bubble');if(bubble)bubble.textContent=answer;chat.scrollTop=chat.scrollHeight;if($('#nababiAiSpeak')?.checked)say(answer)}catch(e){const bubble=wait.querySelector('.nababi-ai-bubble');if(bubble)bubble.textContent=tr('fallback');console.warn('NABABI AI response failed',e)}}
 function setListening(on){const b=$('#nababiAiMic');if(b){b.classList.toggle('is-listening',on);b.textContent=on?'■':'🎙';b.setAttribute('aria-label',on?tr('stop'):tr('voice'));}}
-function startVoice(){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){status.textContent=tr('noVoice');return;}if(recognition){try{recognition.stop()}catch{}recognition=null;setListening(false);return;}recognition=new C();recognition.lang=lang==='bn'?'bn-BD':lang==='it'?'it-IT':'en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{status.textContent=tr('listening');setListening(true)};recognition.onerror=e=>{status.textContent=tr('noVoice')+' ('+e.error+')';setListening(false);recognition=null};recognition.onend=()=>{setListening(false);recognition=null};recognition.onresult=e=>{const text=e.results?.[0]?.[0]?.transcript||'';input.value=text;if(text)respond(text);input.value='';};try{recognition.start()}catch(e){status.textContent=tr('noVoice');recognition=null;setListening(false)}}
+async function audioBlobToWav(blob){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error('Audio conversion is not supported on this device.');
+ const context=new AudioContextClass();
+ try{
+  const decoded=await context.decodeAudioData(await blob.arrayBuffer());
+  const targetRate=16000,targetLength=Math.ceil(decoded.duration*targetRate);
+  if(!targetLength||targetLength>targetRate*22)throw new Error('Please record a shorter voice message.');
+  const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));
+  const pcm=new ArrayBuffer(44+targetLength*2),view=new DataView(pcm);
+  const writeText=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))};
+  writeText(0,'RIFF');view.setUint32(4,36+targetLength*2,true);writeText(8,'WAVE');writeText(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,targetRate,true);view.setUint32(28,targetRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+  writeText(36,'data');view.setUint32(40,targetLength*2,true);
+  for(let i=0;i<targetLength;i++){
+   const source=i*decoded.sampleRate/targetRate,lo=Math.floor(source),hi=Math.min(lo+1,decoded.length-1),mix=source-lo;
+   let sample=0;for(const channel of channels)sample+=channel[lo]*(1-mix)+channel[hi]*mix;
+   sample/=channels.length;sample=Math.max(-1,Math.min(1,sample));
+   view.setInt16(44+i*2,sample<0?sample*0x8000:sample*0x7fff,true);
+  }
+  return new Blob([pcm],{type:'audio/wav'});
+ }finally{try{await context.close()}catch{}}
+}
+function blobToBase64(blob){
+ return blob.arrayBuffer().then(buffer=>{
+  const bytes=new Uint8Array(buffer);let binary='';
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+  return btoa(binary);
+ });
+}
+async function transcribeVoice(blob){
+ if(!db)throw new Error('Voice service is not initialized.');
+ const wav=await audioBlobToWav(blob);
+ if(wav.size>1200000)throw new Error('Voice recording is too large. Please try a shorter message.');
+ const audioBase64=await blobToBase64(wav);
+ const {data,error}=await db.functions.invoke('nababi-ai-chat',{body:{action:'transcribe',audioBase64,mimeType:'audio/wav',language:lang}});
+ if(error)throw error;
+ const transcript=String(data?.transcript||'').trim().slice(0,1200);
+ if(!transcript)throw new Error('No speech was recognized. Please try again.');
+ return transcript;
+}
+async function startRecorderVoice(){
+ if(voiceRecorder&&voiceRecorder.state!=='inactive'){voiceRecorder.stop();return;}
+ if(voiceFallbackBusy)return;
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){
+  status.textContent=lang==='bn'?'এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়। অনুগ্রহ করে লিখুন।':lang==='it'?'La registrazione audio non è supportata. Scrivi il messaggio.':'Microphone recording is not supported here. Please type your message.';
+  return;
+ }
+ if(!voiceConsent){
+  const notice=lang==='bn'?'ভয়েস বুঝতে আপনার রেকর্ডিং নিরাপদ সংযোগে Google Gemini-তে পাঠিয়ে লেখায় রূপান্তর করা হবে। এই ওয়েবসাইট অডিও ফাইল হিসেবে সংরক্ষণ করবে না। Google-এর সেবা নীতিমালা প্রযোজ্য। চালিয়ে যাবেন?':lang==='it'?'Per riconoscere la voce, la registrazione sarà inviata tramite connessione sicura a Google Gemini per la trascrizione. Il sito non salva il file audio; si applicano le norme di Google. Vuoi continuare?':'To recognize your voice, the recording will be sent securely to Google Gemini for transcription. This website does not save the audio file; Google's service policies apply. Continue?';
+  if(!window.confirm(notice)){status.textContent='';return;}
+  voiceConsent=true;
+ }
+ voiceFallbackBusy=true;
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const preferred=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  const mimeType=preferred.find(type=>MediaRecorder.isTypeSupported?.(type));
+  const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined),parts=[];
+  voiceRecorder=recorder;
+  recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+  recorder.onerror=()=>{stream.getTracks().forEach(track=>track.stop());voiceRecorder=null;voiceFallbackBusy=false;setListening(false);status.textContent=lang==='bn'?'রেকর্ডিংয়ে সমস্যা হয়েছে। আবার চেষ্টা করুন।':'Recording failed. Please try again.'};
+  recorder.onstop=async()=>{
+   stream.getTracks().forEach(track=>track.stop());voiceRecorder=null;setListening(false);
+   status.textContent=lang==='bn'?'কথা বুঝে নিচ্ছি…':lang==='it'?'Trascrizione in corso…':'Transcribing your voice…';
+   try{const transcript=await transcribeVoice(new Blob(parts,{type:recorder.mimeType||'audio/webm'}));status.textContent='';input.value=transcript;respond(transcript);input.value='';}
+   catch(error){console.warn('NABABI voice transcription failed',error);status.textContent=lang==='bn'?'কথা শনাক্ত করা যায়নি। আবার চেষ্টা করুন অথবা লিখে পাঠান।':lang==='it'?'Voce non riconosciuta. Riprova o scrivi il messaggio.':'Could not recognize speech. Try again or type your message.';}
+   finally{voiceFallbackBusy=false}
+  };
+  recorder.start();setListening(true);
+  status.textContent=lang==='bn'?'বলুন… শেষ হলে মাইক্রোফোনে আবার চাপুন (সর্বোচ্চ ২০ সেকেন্ড)।':lang==='it'?'Parla… premi di nuovo il microfono per terminare (max 20 secondi).':'Speak… tap the microphone again to finish (max 20 seconds).';
+  setTimeout(()=>{if(recorder.state!=='inactive')recorder.stop()},20000);
+ }catch(error){
+  voiceFallbackBusy=false;setListening(false);
+  status.textContent=error?.name==='NotAllowedError'||error?.name==='SecurityError'
+   ?(lang==='bn'?'মাইক্রোফোন অনুমতি দিন এবং HTTPS-এ সাইটটি খুলুন।':lang==='it'?'Consenti l’accesso al microfono e apri il sito tramite HTTPS.':'Allow microphone access and open the site over HTTPS.')
+   :(lang==='bn'?'মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।':lang==='it'?'Impossibile avviare il microfono. Riprova.':'Could not start the microphone. Please try again.');
+ }
+}
+function startVoice(){
+ if(recognition){try{recognition.stop()}catch{}recognition=null;setListening(false);return;}
+ const C=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!C){startRecorderVoice();return;}
+ try{
+  recognition=new C();recognition.lang=lang==='bn'?'bn-BD':lang==='it'?'it-IT':'en-US';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{status.textContent=tr('listening');setListening(true)};
+  recognition.onerror=e=>{
+   const reason=e.error;recognition=null;setListening(false);
+   if(['service-not-allowed','network','language-not-supported','no-speech'].includes(reason)){status.textContent='';startRecorderVoice();}
+   else status.textContent=tr('noVoice')+' ('+reason+')';
+  };
+  recognition.onend=()=>{recognition=null;setListening(false)};
+  recognition.onresult=e=>{const transcript=e.results?.[0]?.[0]?.transcript?.trim()||'';status.textContent='';if(transcript)respond(transcript);else startRecorderVoice();};
+  recognition.start();
+ }catch(error){recognition=null;setListening(false);startRecorderVoice()}
+}
 function mount(){if(document.getElementById('nababiAiRoot'))return;lang=(document.documentElement.lang||'en').slice(0,2);if(!copy[lang])lang='en';
-const root=document.createElement('div');root.id='nababiAiRoot';root.innerHTML='<button id="nababiAiLauncher" class="nababi-ai-launcher" type="button" aria-label="Open NABABI AI"><svg class="nababi-ai-launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg><b>AI</b></button><section id="nababiAiPanel" class="nababi-ai-panel" aria-label="NABABI AI assistant" hidden><header class="nababi-ai-head"><div><small>♛ NABABI RISTORANTE</small><strong id="nababiAiHeadTitle">'+esc(tr('title'))+'</strong></div><select id="nababiAiLanguage" aria-label="Language"><option value="bn">বাংলা</option><option value="it">Italiano</option><option value="en">English</option></select><button id="nababiAiClose" type="button" aria-label="Close">×</button></header><div id="nababiAiChat" class="nababi-ai-chat" aria-live="polite"></div><div class="nababi-ai-tools"><label><input id="nababiAiSpeak" type="checkbox" checked> '+(lang==='bn'?'উত্তর পড়ে শোনান':lang==='it'?'Leggi le risposte':'Read answers aloud')+'</label><span id="nababiAiStatus"></span></div><form id="nababiAiForm" class="nababi-ai-form"><button id="nababiAiMic" type="button" aria-label="'+esc(tr('voice'))+'">🎙</button><input id="nababiAiInput" maxlength="700" autocomplete="off" placeholder="'+esc(tr('placeholder'))+'" required><button type="submit">'+esc(tr('send'))+'</button></form><p class="nababi-ai-note">'+(lang==='bn'?'NABABI AI Concierge · রেস্টুরেন্টের তথ্য থেকে উত্তর তৈরি করে।':lang==='it'?'NABABI AI Concierge · risposte basate sulle informazioni del ristorante.':'AI concierge · replies generated from restaurant information.')+'</p></section>';document.body.append(root);chat=$('#nababiAiChat');input=$('#nababiAiInput');status=$('#nababiAiStatus');addMessage(tr('hello'),'assistant');const languagePicker=$('#nababiAiLanguage');languagePicker.value=lang;languagePicker.onchange=()=>{lang=languagePicker.value;$('#nababiAiInput').placeholder=tr('placeholder');$('#nababiAiForm button[type=submit]').textContent=tr('send');$('#nababiAiMic').setAttribute('aria-label',tr('voice'));$('#nababiAiHeadTitle').textContent=tr('title');addMessage(tr('hello'),'assistant')};$('#nababiAiLauncher').onclick=()=>{$('#nababiAiPanel').hidden=false;$('#nababiAiLauncher').hidden=true;input.focus()};$('#nababiAiClose').onclick=()=>{$('#nababiAiPanel').hidden=true;$('#nababiAiLauncher').hidden=false;if(recognition){try{recognition.stop()}catch{}recognition=null;setListening(false)}};$('#nababiAiMic').onclick=startVoice;$('#nababiAiForm').onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(q)respond(q);input.value='';};knowledgePromise=loadKnowledge();}
+const root=document.createElement('div');root.id='nababiAiRoot';root.innerHTML='<button id="nababiAiLauncher" class="nababi-ai-launcher" type="button" aria-label="Open NABABI AI"><svg class="nababi-ai-launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg><b>AI</b></button><section id="nababiAiPanel" class="nababi-ai-panel" aria-label="NABABI AI assistant" hidden><header class="nababi-ai-head"><div><small>♛ NABABI RISTORANTE</small><strong id="nababiAiHeadTitle">'+esc(tr('title'))+'</strong></div><select id="nababiAiLanguage" aria-label="Language"><option value="bn">বাংলা</option><option value="it">Italiano</option><option value="en">English</option></select><button id="nababiAiClose" type="button" aria-label="Close">×</button></header><div id="nababiAiChat" class="nababi-ai-chat" aria-live="polite"></div><div class="nababi-ai-tools"><label><input id="nababiAiSpeak" type="checkbox" checked> '+(lang==='bn'?'উত্তর পড়ে শোনান':lang==='it'?'Leggi le risposte':'Read answers aloud')+'</label><span id="nababiAiStatus"></span></div><form id="nababiAiForm" class="nababi-ai-form"><button id="nababiAiMic" type="button" aria-label="'+esc(tr('voice'))+'">🎙</button><input id="nababiAiInput" maxlength="700" autocomplete="off" placeholder="'+esc(tr('placeholder'))+'" required><button type="submit">'+esc(tr('send'))+'</button></form><p class="nababi-ai-note">'+(lang==='bn'?'NABABI AI Concierge · সম্মতি দিলে অডিও Google Gemini-তে ট্রান্সক্রিপশনের জন্য পাঠানো হয়।':lang==='it'?'NABABI AI Concierge · con il tuo consenso, l’audio viene inviato a Google Gemini per la trascrizione.':'AI concierge · voice audio is sent securely to Google Gemini for transcription after you confirm.')+'</p></section>';document.body.append(root);chat=$('#nababiAiChat');input=$('#nababiAiInput');status=$('#nababiAiStatus');addMessage(tr('hello'),'assistant');const languagePicker=$('#nababiAiLanguage');languagePicker.value=lang;languagePicker.onchange=()=>{lang=languagePicker.value;$('#nababiAiInput').placeholder=tr('placeholder');$('#nababiAiForm button[type=submit]').textContent=tr('send');$('#nababiAiMic').setAttribute('aria-label',tr('voice'));$('#nababiAiHeadTitle').textContent=tr('title');addMessage(tr('hello'),'assistant')};$('#nababiAiLauncher').onclick=()=>{$('#nababiAiPanel').hidden=false;$('#nababiAiLauncher').hidden=true;input.focus()};$('#nababiAiClose').onclick=()=>{$('#nababiAiPanel').hidden=true;$('#nababiAiLauncher').hidden=false;if(recognition){try{recognition.stop()}catch{}recognition=null;setListening(false)}};$('#nababiAiMic').onclick=startVoice;$('#nababiAiForm').onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(q)respond(q);input.value='';};knowledgePromise=loadKnowledge();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
