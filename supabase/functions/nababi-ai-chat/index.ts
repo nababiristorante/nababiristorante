@@ -32,11 +32,45 @@ Deno.serve(async (req) => {
       return json({ error: "AI is not configured. Add GEMINI_API_KEY to Supabase Edge Function secrets." }, 503);
     }
     const body = await req.json();
-    const question = safeText(body?.message, 1200).trim();
+    const action = body?.action === "transcribe" ? "transcribe" : "chat";
     const language = ["bn", "it", "en"].includes(body?.language) ? body.language : "en";
-    if (question.length < 2) return json({ error: "Please enter a longer question." }, 400);
     const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-    if (!allowed(forwarded)) return json({ error: "Too many questions. Please wait a minute and try again." }, 429);
+    if (!allowed(forwarded)) return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
+
+    if (action === "transcribe") {
+      const audioBase64 = typeof body?.audioBase64 === "string" ? body.audioBase64 : "";
+      if (!audioBase64 || audioBase64.length > 1_600_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(audioBase64)) {
+        return json({ error: "Invalid or oversized audio recording." }, 400);
+      }
+      if (body?.mimeType !== "audio/wav") return json({ error: "Only WAV audio is accepted." }, 415);
+      const audioModel = Deno.env.get("GEMINI_AUDIO_MODEL") || "gemini-2.5-flash";
+      const languageName = language === "bn" ? "Bengali" : language === "it" ? "Italian" : "English";
+      const audioResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(audioModel) + ":generateContent?key=" + encodeURIComponent(apiKey), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            role: "user",
+            parts: [
+              { text: "Transcribe the spoken audio accurately. The expected language is " + languageName + ", but if another language is clearly spoken, transcribe that language. Preserve the original language and script. Do not translate, answer, summarize, or add commentary. Return only the spoken words." },
+              { inlineData: { mimeType: "audio/wav", data: audioBase64 } },
+            ],
+          }],
+          generationConfig: { temperature: 0, maxOutputTokens: 300, candidateCount: 1 },
+        }),
+      });
+      const audioPayload = await audioResponse.json().catch(() => ({}));
+      if (!audioResponse.ok) {
+        console.error("Gemini audio transcription failed:", audioResponse.status, audioPayload?.error?.message || "unknown");
+        return json({ error: audioResponse.status === 429 ? "Voice transcription quota reached. Please try later." : "Voice transcription is temporarily unavailable." }, audioResponse.status === 429 ? 429 : 502);
+      }
+      const transcript = (audioPayload?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("").trim().slice(0, 1200);
+      if (!transcript) return json({ error: "No speech was recognized." }, 422);
+      return json({ transcript });
+    }
+
+    const question = safeText(body?.message, 1200).trim();
+    if (question.length < 2) return json({ error: "Please enter a longer question." }, 400);
 
     const db = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
     const [knowledgeResult, menuResult, socialResult, deliveryResult] = await Promise.all([
