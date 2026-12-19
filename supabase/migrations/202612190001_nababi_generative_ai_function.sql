@@ -1,0 +1,2 @@
+-- No new tables are required for the first generative AI release.
+-- The Edge Function reads the existing public FAQ setting and published menu.
