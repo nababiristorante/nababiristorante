@@ -1,4 +1,4 @@
-#nababiAiRoot{position:fixed;right:22px;bottom:22px;z-index:90;font-family:"DM Sans",Arial,sans-serif;color:#f7e9c9}
+#nababiAiRoot{position:fixed!important;right:22px!important;bottom:22px!important;z-index:2147483000!important;font-family:"DM Sans",Arial,sans-serif;color:#f7e9c9}
 .nababi-ai-launcher{width:66px;height:66px;border-radius:50%;border:1px solid #e7b85b;background:linear-gradient(145deg,#17130d,#05090a);color:#ffd987;box-shadow:0 8px 30px #000b,0 0 22px #dca64233;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .nababi-ai-launcher span{font-size:27px;line-height:1}.nababi-ai-launcher b{font-size:10px;letter-spacing:2px}.nababi-ai-panel{width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #a87b38;border-radius:15px;background:#070c0d;box-shadow:0 18px 60px #000c}
 .nababi-ai-panel[hidden],.nababi-ai-launcher[hidden]{display:none}
