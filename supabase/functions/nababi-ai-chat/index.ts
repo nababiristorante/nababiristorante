@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
         return json({ error: "Invalid or oversized audio recording." }, 400);
       }
       if (body?.mimeType !== "audio/wav") return json({ error: "Only WAV audio is accepted." }, 415);
-      const audioModel = Deno.env.get("GEMINI_AUDIO_MODEL") || "gemini-2.5-flash";
+      const audioModel = Deno.env.get("GEMINI_AUDIO_MODEL") || "gemini-3.8-flash";
       const languageName = language === "bn" ? "Bengali" : language === "it" ? "Italian" : "English";
       const audioResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(audioModel) + ":generateContent?key=" + encodeURIComponent(apiKey), {
         method: "POST",
