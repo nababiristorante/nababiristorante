@@ -23,7 +23,64 @@ function renderQuickLinks(row){
  if(deliveryLinks.length){const group=document.createElement('div');group.className='nababi-ai-link-group';const title=document.createElement('span');title.textContent=labels.delivery;group.append(title);deliveryLinks.forEach(x=>{const a=document.createElement('a');a.href=x.url;a.textContent=x.name||'Delivery';a.target='_blank';a.rel='noopener noreferrer';group.append(a)});wrap.append(group)}
  row.append(wrap);
 }
-function say(text){if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){if(status)status.textContent=lang==='bn'?'এই ব্রাউজারে ভয়েস উত্তর সমর্থিত নয়।':'Speech output is not supported in this browser.';return;}const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(String(text||''));const locale=lang==='bn'?'bn-BD':lang==='it'?'it-IT':'en-US';u.lang=locale;u.rate=.92;u.pitch=1;u.volume=1;const voices=synth.getVoices();const prefix=locale.split('-')[0];const matching=voices.filter(v=>v.lang.toLowerCase()===locale.toLowerCase());const regional=matching.length?matching:voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));const preferred=regional.find(v=>/neural|natural|premium|enhanced|google|microsoft/i.test(v.name))||regional.find(v=>v.default)||regional[0];if(preferred)u.voice=preferred;u.onstart=()=>{if(status)status.textContent=lang==='bn'?'উত্তর শোনানো হচ্ছে…':'Speaking…'};u.onend=()=>{if(status)status.textContent=''};u.onerror=()=>{if(status)status.textContent=lang==='bn'?'শুনতে সমস্যা হচ্ছে। 🔊 বোতামে চাপ দিয়ে আবার চেষ্টা করুন.':'Tap the speaker button to try again.'};try{synth.speak(u)}catch(e){if(status)status.textContent='Voice playback unavailable.'}}
+let speechRunId=0;
+function pickSpeechVoice(synth,locale){
+ const voices=synth.getVoices(),prefix=locale.split('-')[0].toLowerCase();
+ const matching=voices.filter(v=>(v.lang||'').toLowerCase().startsWith(prefix));
+ if(!matching.length)return null;
+ const exact=matching.filter(v=>(v.lang||'').toLowerCase()===locale.toLowerCase());
+ const pool=exact.length?exact:matching;
+ const quality=/neural|natural|premium|enhanced|google|microsoft|siri/i;
+ return pool.slice().sort((a,b)=>{
+  const score=v=>((v.lang||'').toLowerCase()===locale.toLowerCase()?100:60)+(quality.test(v.name||'')?25:0)+(v.default?4:0)+(v.localService?2:0);
+  return score(b)-score(a);
+ })[0];
+}
+function speechChunks(value){
+ const sentences=String(value||'').replace(/https?:\\/\\/\\S+/g,'').replace(/\\s+/g,' ').trim().match(/[^.!?。！？]+[.!?。！？]?/g)||[String(value||'')];
+ const chunks=[];let current='';
+ sentences.forEach(sentence=>{
+  const part=sentence.trim();if(!part)return;
+  if((current+' '+part).trim().length<=220){current=(current+' '+part).trim();return;}
+  if(current)chunks.push(current);
+  if(part.length<=220){current=part;return;}
+  for(let i=0;i<part.length;i+=200)chunks.push(part.slice(i,i+200));
+  current='';
+ });
+ if(current)chunks.push(current);
+ return chunks;
+}
+async function say(text){
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){if(status)status.textContent=lang==='bn'?'এই ব্রাউজারে ভয়েস উত্তর সমর্থিত নয়।':'Speech output is not supported in this browser.';return;}
+ const synth=window.speechSynthesis,run=++speechRunId;
+ synth.cancel();
+ let voices=synth.getVoices();
+ if(!voices.length){
+  await new Promise(resolve=>{
+   let finished=false;const done=()=>{if(finished)return;finished=true;try{synth.removeEventListener('voiceschanged',done)}catch{}resolve()};
+   try{synth.addEventListener('voiceschanged',done,{once:true})}catch{}
+   setTimeout(done,900);
+  });
+  if(run!==speechRunId)return;
+  voices=synth.getVoices();
+ }
+ const locale=lang==='bn'?'bn-BD':lang==='it'?'it-IT':'en-US';
+ const voice=pickSpeechVoice({getVoices:()=>voices},locale);
+ const chunks=speechChunks(text);
+ if(!chunks.length)return;
+ let index=0;
+ const speakNext=()=>{
+  if(run!==speechRunId||index>=chunks.length){if(run===speechRunId&&status)status.textContent='';return;}
+  const utterance=new SpeechSynthesisUtterance(chunks[index++]);
+  utterance.lang=locale;utterance.rate=0.86;utterance.pitch=1;utterance.volume=1;
+  if(voice)utterance.voice=voice;
+  utterance.onstart=()=>{if(run===speechRunId&&status)status.textContent=lang==='bn'?'উত্তর শোনানো হচ্ছে…':lang==='it'?'Riproduzione della risposta…':'Speaking…'};
+  utterance.onend=speakNext;
+  utterance.onerror=()=>{if(run===speechRunId&&status)status.textContent=lang==='bn'?'ভয়েস চালাতে সমস্যা হচ্ছে। আবার 🔊 চাপুন।':lang==='it'?'Problema nella riproduzione audio. Riprova.':'Audio playback problem. Please try again.'};
+  try{synth.speak(utterance)}catch(e){if(status)status.textContent='Voice playback unavailable.'}
+ };
+ speakNext();
+}
 function hoursAnswer(){return lang==='bn'?'রবিবার ০৮:০০–২৩:৩০, সোমবার ০৮:০০–২৩:৩০, মঙ্গলবার ০৮:০০–২৩:৩০, বুধবার ০৮:০০–২৩:৪০, বৃহস্পতিবার ০৮:০০–২৩:৩০, শুক্রবার ০৮:০০–২৩:৩০, শনিবার ০৮:০০–২৩:০০।':lang==='it'?'Domenica 08:00–23:30 · Lunedì 08:00–23:30 · Martedì 08:00–23:30 · Mercoledì 08:00–23:40 · Giovedì 08:00–23:30 · Venerdì 08:00–23:30 · Sabato 08:00–23:00.':'Sunday 08:00–23:30 · Monday 08:00–23:30 · Tuesday 08:00–23:30 · Wednesday 08:00–23:40 · Thursday 08:00–23:30 · Friday 08:00–23:30 · Saturday 08:00–23:00.'}
 function bestFaq(q){const n=normalize(q),tokens=n.split(' ').filter(x=>x.length>1);let best=null,score=0;for(const item of faq){const keys=[...(item.keywords||[]),item.question_bn,item.question_it,item.question_en].filter(Boolean).map(normalize);let value=0;for(const k of keys){if(!k)continue;if(n===k)value=Math.max(value,12);else if(n.includes(k)||k.includes(n))value=Math.max(value,8+Math.min(k.length,40)/20);const kt=k.split(' ').filter(x=>x.length>1);const overlap=tokens.filter(t=>kt.some(w=>w===t||w.includes(t)||t.includes(w))).length;if(overlap)value=Math.max(value,overlap*2.5);}if(value>score){score=value;best=item}}return score>=2.5?best:null}
 function answerQuestion(raw){const q=normalize(raw);if(!q)return tr('fallback');
