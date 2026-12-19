@@ -44,3 +44,6 @@
 /* Familiar profile icon in the floating assistant launcher */
 .nababi-ai-launcher{gap:2px}
 .nababi-ai-launcher-icon{width:27px;height:27px;display:block}
+
+/* AI Concierge polish */
+.nababi-ai-launcher{position:relative;transition:transform .2s ease,box-shadow .2s ease}.nababi-ai-launcher:hover{transform:translateY(-3px);box-shadow:0 12px 34px #000b,0 0 28px #dca64255}.nababi-ai-launcher:after{content:'';position:absolute;inset:-5px;border:1px solid #d9ad5b66;border-radius:50%;pointer-events:none}.nababi-ai-head{background:radial-gradient(ellipse at top right,#284235 0%,transparent 55%),linear-gradient(120deg,#17130d,#08100f)}.nababi-ai-head select{max-width:92px;background:#111a17;color:#f7e9c9;border:1px solid #8e682f;border-radius:6px;padding:7px;font-size:11px}.nababi-ai-note{letter-spacing:.15px}.nababi-ai-message.is-assistant{box-shadow:0 4px 16px #0003}.nababi-ai-form input:focus-visible,.nababi-ai-form button:focus-visible,.nababi-ai-head button:focus-visible,.nababi-ai-head select:focus-visible{outline:2px solid #e7b85b;outline-offset:2px}
