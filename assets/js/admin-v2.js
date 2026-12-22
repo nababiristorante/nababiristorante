@@ -65,7 +65,7 @@ async function uploadVideo(file,folder,maxBytes=80*1024*1024){
  if(!['video/mp4','video/webm','video/ogg'].includes(file.type)||file.size>maxBytes)throw new Error('Use MP4, WebM or OGG video, maximum 80 MB.');
  if(!db)throw new Error('Database connection is not ready. Reload the page and sign in again.');
  const bucket=String(cfg.STORAGE_BUCKET||'nababi-media').trim();
- if(!cfg.SUPABASE_URL||!/^https:///i.test(cfg.SUPABASE_URL))throw new Error('Supabase project URL is missing or invalid.');
+ if(!cfg.SUPABASE_URL||!/^https:\/\//i.test(cfg.SUPABASE_URL))throw new Error('Supabase project URL is missing or invalid.');
  const ext=file.type==='video/webm'?'webm':file.type==='video/ogg'?'ogv':'mp4';
  const path=folder+'/'+Date.now()+'-'+(crypto.randomUUID?.()||Math.random().toString(36).slice(2))+'.'+ext;
  let up;try{up=await db.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type})}catch(err){throw new Error(storageUploadError(err,bucket))}
@@ -79,7 +79,7 @@ async function uploadImage(file,folder,maxBytes=8*1024*1024){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>maxBytes)throw new Error('Use JPG, PNG or WebP, maximum '+Math.round(maxBytes/1024/1024)+' MB.');
  if(!db)throw new Error('Database connection is not ready. Reload the page and sign in again.');
  const bucket=String(cfg.STORAGE_BUCKET||'nababi-media').trim();
- if(!cfg.SUPABASE_URL||!/^https:///i.test(cfg.SUPABASE_URL))throw new Error('Supabase project URL is missing or invalid. Check the Admin V2 configuration.');
+ if(!cfg.SUPABASE_URL||!/^https:\/\//i.test(cfg.SUPABASE_URL))throw new Error('Supabase project URL is missing or invalid. Check the Admin V2 configuration.');
  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
  const path=folder+'/'+Date.now()+'-'+(crypto.randomUUID?.()||Math.random().toString(36).slice(2))+'.'+ext;
  let up;
@@ -331,7 +331,7 @@ async function deleteLogoContent(key){
  await recordStaffActivity('Deleted','Module: Logo Management — '+key);await render('logo');
 }
 
-function isImageSetting(key,value){const k=String(key||'').toLowerCase(),v=String(value||'').trim();if(!/^https?:///i.test(v))return false;return /(image|logo|background|banner|photo|picture|thumbnail|cover)/i.test(k)||/.(?:avif|gif|jpe?g|png|webp|svg)(?:[?#]|$)/i.test(v)}
+function isImageSetting(key,value){const k=String(key||'').toLowerCase(),v=String(value||'').trim();if(!/^https?:\/\//i.test(v))return false;return /(image|logo|background|banner|photo|picture|thumbnail|cover)/i.test(k)||/.(?:avif|gif|jpe?g|png|webp|svg)(?:[?#]|$)/i.test(v)}
 async function crudPage(id){
  const cfg=crudConfigs[id],r=await db.from(cfg.table).select('*').limit(150);if(r.error)throw r.error;
  const rows=r.data||[],key=cfg.key||'id',canEdit=cfg.mode!=='readonly',canCreate=cfg.mode!=='update'&&cfg.mode!=='singleton'&&!cfg.noCreate,canDelete=cfg.mode!=='update'&&cfg.mode!=='singleton'&&id!=='about';
