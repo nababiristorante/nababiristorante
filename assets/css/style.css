@@ -730,3 +730,6 @@ body.gallery-lightbox-open{overflow:hidden}
 .gallery-edit-actions{display:flex;flex-wrap:wrap;gap:10px}
 .gallery-edit-form textarea{min-height:78px}
 @media(max-width:600px){.gallery-edit-actions button{flex:1}}
+
+/* Keep expired or unavailable Breaking News hidden before homepage data loads. */
+.breaking-news[hidden]{display:none!important}
